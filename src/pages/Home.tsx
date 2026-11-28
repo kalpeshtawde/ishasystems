@@ -486,27 +486,7 @@ export const Home: React.FC<HomeProps> = ({ setCurrentTab }) => {
               </div>
             </div>
 
-            {/* Card 3: KidBuzz Daily */}
-            <div className="bg-white rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-2 hover:shadow-xl" style={{ boxShadow: '0 4px 24px rgba(15,31,77,0.08)', border: '1px solid #e2edf7' }}>
-              <div className="h-60 relative overflow-hidden">
-                <img src="/kbd/kbd_homepage.jpg" alt="Kid Buzz Daily — affordable small business website designed by ISHA Systems LLC" loading="lazy" className="w-full h-full object-cover" />
-                <span className="absolute top-4 right-4 bg-green-500 text-white text-xs font-bold px-3 py-1 rounded-full">{t.home.delivered}</span>
-              </div>
-              <div className="p-5">
-                <span className="inline-block bg-[#f0f7ff] text-[#0ea5e9] text-xs font-semibold px-3 py-1 rounded-full mb-3">{t.home.catKids}</span>
-                <h3 className="text-[#0f1f4d] font-bold text-lg mb-3" style={{ fontFamily: 'Plus Jakarta Sans, sans-serif' }}>Kid Buzz Daily</h3>
-                <div className="flex flex-wrap gap-2 mb-4">
-                  <span className="bg-[#f1f5f9] text-[#64748b] text-xs px-2 py-1 rounded-full">{t.home.pages10}</span>
-                  <span className="bg-[#f1f5f9] text-[#64748b] text-xs px-2 py-1 rounded-full">{t.home.customEmail}</span>
-                  <span className="bg-[#f1f5f9] text-[#64748b] text-xs px-2 py-1 rounded-full">{t.home.liveIn4}</span>
-                </div>
-                <div className="flex items-center justify-between">
-                  <a href="https://kidbuzzdaily.com" target="_blank" rel="noopener noreferrer" className="text-[#0f1f4d] font-semibold text-sm hover:text-[#f97316] transition-colors cursor-pointer">{t.home.viewSite}</a>
-                </div>
-              </div>
-            </div>
-
-            {/* Card 4: Near Insanity */}
+            {/* Card 3: Near Insanity */}
             <div className="bg-white rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-2 hover:shadow-xl" style={{ boxShadow: '0 4px 24px rgba(15,31,77,0.08)', border: '1px solid #e2edf7' }}>
               <div className="h-60 relative overflow-hidden">
                 <img src="/nearinsanity/near_insanity_homepage.jpg" alt="Near Insanity — cartoon storefront website designed by ISHA Systems LLC" loading="lazy" className="w-full h-full object-cover" />
