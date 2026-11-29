@@ -154,13 +154,20 @@ This email was sent from the Isha Systems website contact form.
         msg.attach(part1)
         msg.attach(part2)
 
-        # Send email via SMTP
-        with smtplib.SMTP(SMTP_HOST, SMTP_PORT) as server:
-            server.starttls()
-            server.login(SMTP_USER, SMTP_PASS)
-            server.send_message(msg)
+        # Send email via SMTP in a background thread so the endpoint returns
+        # immediately — a slow/unreachable SMTP server must never hold the
+        # request past gunicorn's worker timeout (which surfaced as 502s).
+        def _send_email():
+            try:
+                with smtplib.SMTP(SMTP_HOST, SMTP_PORT, timeout=15) as server:
+                    server.starttls()
+                    server.login(SMTP_USER, SMTP_PASS)
+                    server.send_message(msg)
+                print(f'[contact] Email sent successfully from {email}', flush=True)
+            except Exception as e:
+                print(f'[contact] Failed to send email: {str(e)}', flush=True)
 
-        print(f'Email sent successfully from {email}')
+        threading.Thread(target=_send_email, daemon=True).start()
 
         return jsonify({
             'success': True,
