@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, Phone, X } from 'lucide-react';
 import { useLanguage } from '../i18n';
 
 interface NavbarProps {
@@ -76,11 +76,18 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTab, setCurrentTab }) => 
               >
                 {t.nav.portfolio}
               </button>
+              <a
+                href="tel:+14047020806"
+                className="flex items-center gap-1.5 text-sm font-semibold text-[#374151] hover:text-[#EA580C] transition-colors"
+              >
+                <Phone className="h-4 w-4" />
+                +1 404-702-0806
+              </a>
               <button
                 onClick={() => handleNav('contact')}
-                className="bg-[#0f1f4d] hover:bg-[#0a1628] text-white text-sm font-bold px-6 py-2.5 rounded-lg transition-all"
+                className="bg-[#EA580C] hover:bg-[#C2410C] text-white text-sm font-bold px-6 py-2.5 rounded-lg transition-all shadow-md"
               >
-                {t.nav.getStarted}
+                {t.home.heroCtaButton}
               </button>
             </div>
             <LanguageToggle />
@@ -113,11 +120,18 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTab, setCurrentTab }) => 
           >
             {t.nav.portfolio}
           </button>
+          <a
+            href="tel:+14047020806"
+            className="flex items-center gap-1.5 text-sm font-semibold text-[#374151] py-2"
+          >
+            <Phone className="h-4 w-4" />
+            +1 404-702-0806
+          </a>
           <button
             onClick={() => handleNav('contact')}
-            className="bg-[#0f1f4d] hover:bg-[#0a1628] text-white text-sm font-bold px-6 py-2.5 rounded-lg transition-all text-center mt-1"
+            className="bg-[#EA580C] hover:bg-[#C2410C] text-white text-sm font-bold px-6 py-2.5 rounded-lg transition-all shadow-md text-center mt-1"
           >
-            {t.nav.getStarted}
+            {t.home.heroCtaButton}
           </button>
         </div>
       )}
