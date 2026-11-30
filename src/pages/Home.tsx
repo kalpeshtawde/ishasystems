@@ -6,11 +6,13 @@ interface HomeProps {
   setCurrentTab: (tab: string) => void;
 }
 
-/** Hero auto-rotating project showcase — reuses the portfolio screenshots. */
+/** Hero auto-rotating project showcase — reuses the portfolio screenshots.
+ *  `focus` picks the crop window for the phone preview: 'left' for
+ *  left-aligned heroes, 'center' for centered ones (e.g. PyPyCode). */
 const HERO_PROJECTS = [
-  { src: '/mcc/mcc_homepage_new.webp', url: 'mavicollisioncenter.com', alt: 'Mavi Collision Center website built by ISHA Systems' },
-  { src: '/nearinsanity/near_insanity_homepage.jpg', url: 'nearinsanity.com', alt: 'Near Insanity website built by ISHA Systems' },
-  { src: '/ppc/ppc_homepage.jpg', url: 'pypycode.com', alt: 'PyPyCode.com website built by ISHA Systems' },
+  { src: '/mcc/mcc_homepage_new.webp', url: 'mavicollisioncenter.com', alt: 'Mavi Collision Center website built by ISHA Systems', focus: 'left' as const },
+  { src: '/nearinsanity/near_insanity_homepage.jpg', url: 'nearinsanity.com', alt: 'Near Insanity website built by ISHA Systems', focus: 'left' as const },
+  { src: '/ppc/ppc_homepage.jpg', url: 'pypycode.com', alt: 'PyPyCode.com website built by ISHA Systems', focus: 'center' as const },
 ];
 
 export const Home: React.FC<HomeProps> = ({ setCurrentTab }) => {
@@ -274,7 +276,12 @@ export const Home: React.FC<HomeProps> = ({ setCurrentTab }) => {
                     alt=""
                     aria-hidden="true"
                     className="block"
-                    style={{ width: '220%', maxWidth: 'none', height: 'auto' }}
+                    style={{
+                      width: '220%',
+                      maxWidth: 'none',
+                      height: 'auto',
+                      marginLeft: HERO_PROJECTS[activeSlide].focus === 'center' ? '-60%' : 0,
+                    }}
                   />
                 </div>
               </div>
