@@ -268,13 +268,13 @@ export const Home: React.FC<HomeProps> = ({ setCurrentTab }) => {
               {/* Overlapping mobile phone preview — synced to active project */}
               <div className="absolute -bottom-4 -right-2 sm:-right-4 z-20 w-[120px] sm:w-[136px] rounded-[20px] border-[3px] border-slate-900 bg-slate-900 p-[3px] shadow-2xl overflow-hidden">
                 <div className="w-8 h-1 bg-slate-700 rounded-full mx-auto my-1" />
-                <div className="rounded-[15px] overflow-hidden bg-white">
+                <div className="rounded-[15px] overflow-hidden bg-white" style={{ height: '168px' }}>
                   <img
                     src={HERO_PROJECTS[activeSlide].src}
                     alt=""
                     aria-hidden="true"
-                    className="w-full object-cover object-left-top block"
-                    style={{ height: '168px' }}
+                    className="block"
+                    style={{ width: '220%', maxWidth: 'none', height: 'auto' }}
                   />
                 </div>
               </div>
