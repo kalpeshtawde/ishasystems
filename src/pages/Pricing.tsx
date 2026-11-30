@@ -6,12 +6,15 @@ export const Pricing: React.FC = () => {
   const { t } = useLanguage();
   const [years, setYears] = useState(2);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const [selectedPlan, setSelectedPlan] = useState<string | null>(null);
+  const [calcPlan, setCalcPlan] = useState<'starter' | 'business'>('starter');
 
-  // Calculate costs
-  const ishaCost = Math.ceil(19.99 * 12 * years);
-  const squarespaceCost = 392 * years;
-  const agencyCost = 5400 + (2400 * (years - 1));
-  const savings = agencyCost - ishaCost;
+  // Calculate costs per selected plan
+  const planMonthly = calcPlan === 'starter' ? 19.99 : 29.99;
+  const ishaCost = Math.ceil(planMonthly * 12 * years);
+  const competitor1Cost = (calcPlan === 'starter' ? 392 : 900) * years; // DIY Builders / SaaS + Add-ons
+  const competitor2Cost = (calcPlan === 'starter' ? 3900 : 6000) * years; // Web Agencies / Custom App Agencies
+  const savings = competitor2Cost - ishaCost;
 
   const toggleFaq = (index: number) => {
     setOpenFaq(openFaq === index ? null : index);
@@ -87,9 +90,10 @@ export const Pricing: React.FC = () => {
               ))}
 
               <div className="mt-auto pt-6">
-                <a
-                  href="#contact"
-                  className="block w-full py-4 bg-[#0ea5e9] hover:bg-[#0284c7] text-white font-bold text-[17px] rounded-[14px] transition-all text-center"
+                <button
+                  type="button"
+                  onClick={() => setSelectedPlan('Starter Website — $19.99/mo')}
+                  className="block w-full py-4 bg-[#0ea5e9] hover:bg-[#0284c7] text-white font-bold text-[17px] rounded-[14px] transition-all text-center cursor-pointer"
                   style={{ fontFamily: 'Plus Jakarta Sans, sans-serif' }}
                   onMouseEnter={(e) => {
                     e.currentTarget.style.transform = 'translateY(-2px)';
@@ -101,7 +105,7 @@ export const Pricing: React.FC = () => {
                   }}
                 >
                   {t.pricing.starterCta} <ArrowRight className="inline h-4 w-4 ml-1" />
-                </a>
+                </button>
 
                 <div className="text-center text-[#94a3b8] text-[13px] mt-3" style={{ fontFamily: 'DM Sans, sans-serif' }}>
                   {t.pricing.starterNote}
@@ -110,10 +114,10 @@ export const Pricing: React.FC = () => {
             </div>
           </div>
 
-          {/* MAIN PLAN — Everything Included */}
-          <div className="rounded-[28px] overflow-hidden border border-[#e2edf7] bg-white" style={{ boxShadow: '0 8px 32px rgba(15,31,77,0.08)' }}>
-            {/* Green Ribbon */}
-            <div className="bg-[#10b981] py-2.5 text-center">
+          {/* MAIN PLAN — Business & App Pro (featured) */}
+          <div className="rounded-[28px] overflow-hidden border-2 border-[#EA580C] bg-white relative" style={{ boxShadow: '0 12px 40px rgba(234,88,12,0.18)' }}>
+            {/* Orange Ribbon */}
+            <div className="bg-[#EA580C] py-2.5 text-center">
               <span className="text-white text-[14px] font-semibold" style={{ fontFamily: 'DM Sans, sans-serif' }}>
                 {t.pricing.badge}
               </span>
@@ -126,7 +130,7 @@ export const Pricing: React.FC = () => {
               </h3>
               
               <div className="flex items-baseline gap-2 mb-1">
-                <span className="text-[56px] font-black text-[#f97316]" style={{ fontFamily: 'Plus Jakarta Sans, sans-serif' }}>
+                <span className="text-[56px] font-black text-[#EA580C]" style={{ fontFamily: 'Plus Jakarta Sans, sans-serif' }}>
                   {t.pricing.monthlyAmount}
                 </span>
               </div>
@@ -149,13 +153,14 @@ export const Pricing: React.FC = () => {
                 </div>
               ))}
 
-              <a
-                href="#contact"
-                className="block w-full py-4 bg-[#f97316] hover:bg-[#ea6c0a] text-white font-bold text-[17px] rounded-[14px] transition-all mt-6 text-center"
+              <button
+                type="button"
+                onClick={() => setSelectedPlan('Business & App Pro — $29.99/mo')}
+                className="block w-full py-4 bg-[#EA580C] hover:bg-[#c2410c] text-white font-bold text-[17px] rounded-[14px] transition-all mt-6 text-center cursor-pointer"
                 style={{ fontFamily: 'Plus Jakarta Sans, sans-serif' }}
                 onMouseEnter={(e) => {
                   e.currentTarget.style.transform = 'translateY(-2px)';
-                  e.currentTarget.style.boxShadow = '0 8px 24px rgba(249,115,22,0.35)';
+                  e.currentTarget.style.boxShadow = '0 8px 24px rgba(234,88,12,0.4)';
                 }}
                 onMouseLeave={(e) => {
                   e.currentTarget.style.transform = 'translateY(0)';
@@ -163,7 +168,7 @@ export const Pricing: React.FC = () => {
                 }}
               >
                 {t.pricing.claimButton} <ArrowRight className="inline h-4 w-4 ml-1" />
-              </a>
+              </button>
 
               <div className="flex items-center justify-center gap-2 text-[#94a3b8] text-[13px] mt-3" style={{ fontFamily: 'DM Sans, sans-serif' }}>
                 <Lock className="h-4 w-4" />
@@ -186,6 +191,26 @@ export const Pricing: React.FC = () => {
         </div>
 
         <div className="bg-white rounded-[24px] border border-[#e2edf7] p-5 sm:p-10" style={{ boxShadow: '0 8px 32px rgba(15,31,77,0.08)' }}>
+          {/* Plan toggle */}
+          <div className="flex justify-center gap-2 mb-6">
+            <button
+              type="button"
+              onClick={() => setCalcPlan('starter')}
+              className={`px-4 py-2 rounded-full text-sm font-bold transition-all ${calcPlan === 'starter' ? 'bg-[#0f1f4d] text-white' : 'bg-[#f1f5f9] text-[#64748b] hover:bg-[#e2edf7]'}`}
+              style={{ fontFamily: 'DM Sans, sans-serif' }}
+            >
+              {t.pricing.planToggleStarter}
+            </button>
+            <button
+              type="button"
+              onClick={() => setCalcPlan('business')}
+              className={`px-4 py-2 rounded-full text-sm font-bold transition-all ${calcPlan === 'business' ? 'bg-[#EA580C] text-white' : 'bg-[#f1f5f9] text-[#64748b] hover:bg-[#e2edf7]'}`}
+              style={{ fontFamily: 'DM Sans, sans-serif' }}
+            >
+              {t.pricing.planToggleBusiness}
+            </button>
+          </div>
+
           <label className="block text-[#374151] text-[15px] font-semibold mb-3" style={{ fontFamily: 'DM Sans, sans-serif' }}>
             {t.pricing.calcLabel}
           </label>
@@ -224,11 +249,11 @@ export const Pricing: React.FC = () => {
               </div>
             </div>
 
-            {/* Squarespace */}
+            {/* Competitor 1: DIY Builders / SaaS + Add-ons */}
             <div className="bg-[#f8fafc] border border-[#e2edf7] rounded-[16px] p-3 sm:p-6 text-center">
-              <div className="text-[#94a3b8] text-[10px] sm:text-xs tracking-wider sm:tracking-widest mb-2">SQUARESPACE</div>
+              <div className="text-[#94a3b8] text-[10px] sm:text-xs tracking-wider sm:tracking-widest mb-2">{calcPlan === 'starter' ? t.pricing.diyName : t.pricing.saasName}</div>
               <div className="font-bold text-[#64748b]" style={{ fontFamily: 'Plus Jakarta Sans, sans-serif', fontSize: 'clamp(18px, 5.2vw, 40px)' }}>
-                ${squarespaceCost.toLocaleString()}
+                ${competitor1Cost.toLocaleString()}
               </div>
               <div className="text-[#94a3b8] text-[13px] mt-1" style={{ fontFamily: 'DM Sans, sans-serif' }}>
                 {t.pricing.totalOver} {years} {years > 1 ? t.pricing.years : t.pricing.year}
@@ -238,11 +263,11 @@ export const Pricing: React.FC = () => {
               </div>
             </div>
 
-            {/* Local Agency */}
+            {/* Competitor 2: Web Agencies / Custom App Agencies */}
             <div className="bg-[#f8fafc] border border-[#e2edf7] rounded-[16px] p-3 sm:p-6 text-center">
-              <div className="text-[#94a3b8] text-[10px] sm:text-xs tracking-wider sm:tracking-widest mb-2">{t.pricing.agencyName}</div>
+              <div className="text-[#94a3b8] text-[10px] sm:text-xs tracking-wider sm:tracking-widest mb-2">{calcPlan === 'starter' ? t.pricing.agencyName : t.pricing.customAppName}</div>
               <div className="font-bold text-[#64748b]" style={{ fontFamily: 'Plus Jakarta Sans, sans-serif', fontSize: 'clamp(18px, 5.2vw, 40px)' }}>
-                ${agencyCost.toLocaleString()}
+                ${competitor2Cost.toLocaleString()}
               </div>
               <div className="text-[#94a3b8] text-[13px] mt-1" style={{ fontFamily: 'DM Sans, sans-serif' }}>
                 {t.pricing.totalOver} {years} {years > 1 ? t.pricing.years : t.pricing.year}
@@ -295,15 +320,69 @@ export const Pricing: React.FC = () => {
           <p className="text-[#94a3b8] text-[17px] mb-6" style={{ fontFamily: 'DM Sans, sans-serif' }}>
             {t.pricing.bottomSub}
           </p>
-          <button className="bg-[#f97316] hover:bg-[#ea6c0a] text-white font-bold text-[18px] px-10 py-4 rounded-xl transition-all" style={{ fontFamily: 'Plus Jakarta Sans, sans-serif' }}>
-            {t.pricing.bottomCta} <ArrowRight className="inline h-5 w-5 ml-2" />
-          </button>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <button
+              type="button"
+              onClick={() => setSelectedPlan('Starter Website — $19.99/mo')}
+              className="bg-[#0ea5e9] hover:bg-[#0284c7] text-white font-bold text-[18px] px-8 py-4 rounded-xl transition-all"
+              style={{ fontFamily: 'Plus Jakarta Sans, sans-serif' }}
+            >
+              {t.pricing.bottomCtaStarter} <ArrowRight className="inline h-5 w-5 ml-2" />
+            </button>
+            <button
+              type="button"
+              onClick={() => setSelectedPlan('Business & App Pro — $29.99/mo')}
+              className="bg-[#EA580C] hover:bg-[#c2410c] text-white font-bold text-[18px] px-8 py-4 rounded-xl transition-all"
+              style={{ fontFamily: 'Plus Jakarta Sans, sans-serif' }}
+            >
+              {t.pricing.bottomCtaPro} <ArrowRight className="inline h-5 w-5 ml-2" />
+            </button>
+          </div>
           <p className="text-[#94a3b8] text-[14px] mt-5" style={{ fontFamily: 'DM Sans, sans-serif' }}>
             <a href="#contact" className="text-[#0ea5e9] font-semibold hover:text-white transition-colors underline">{t.pricing.linkGetStarted}</a>
           </p>
         </div>
       </div>
       </div>
+
+      {/* Quote modal — pre-selects the clicked plan */}
+      {selectedPlan && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4"
+          style={{ background: 'rgba(15,31,77,0.6)' }}
+          onClick={() => setSelectedPlan(null)}
+        >
+          <div
+            className="bg-white rounded-[24px] max-w-md w-full p-8 text-center"
+            style={{ boxShadow: '0 24px 64px rgba(15,31,77,0.3)' }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="text-4xl mb-3">🎨</div>
+            <h3 className="text-2xl font-extrabold text-[#0f1f4d] mb-2" style={{ fontFamily: 'Plus Jakarta Sans, sans-serif' }}>
+              {selectedPlan}
+            </h3>
+            <p className="text-[#64748b] mb-6" style={{ fontFamily: 'DM Sans, sans-serif' }}>
+              We&rsquo;ll get you started on the <strong>{selectedPlan.split(' — ')[0]}</strong> plan. Tell us about your business and we&rsquo;ll be in touch within 24 hours.
+            </p>
+            <a
+              href="#contact"
+              className="block w-full py-4 bg-[#EA580C] hover:bg-[#c2410c] text-white font-bold text-[17px] rounded-[14px] transition-all text-center"
+              style={{ fontFamily: 'Plus Jakarta Sans, sans-serif' }}
+              onClick={() => setSelectedPlan(null)}
+            >
+              Continue to Get a Quote <ArrowRight className="inline h-4 w-4 ml-1" />
+            </a>
+            <button
+              type="button"
+              onClick={() => setSelectedPlan(null)}
+              className="mt-4 text-[#94a3b8] text-sm font-semibold hover:text-[#0f1f4d] transition-colors cursor-pointer"
+              style={{ fontFamily: 'DM Sans, sans-serif' }}
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
