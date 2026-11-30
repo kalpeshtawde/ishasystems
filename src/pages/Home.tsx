@@ -273,8 +273,8 @@ export const Home: React.FC<HomeProps> = ({ setCurrentTab }) => {
                     src={HERO_PROJECTS[activeSlide].src}
                     alt=""
                     aria-hidden="true"
-                    className="w-full object-cover object-top block"
-                    style={{ height: '150px' }}
+                    className="w-full object-cover object-left-top block"
+                    style={{ height: '168px' }}
                   />
                 </div>
               </div>
