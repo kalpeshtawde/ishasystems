@@ -6,13 +6,12 @@ interface HomeProps {
   setCurrentTab: (tab: string) => void;
 }
 
-/** Hero auto-rotating project showcase — reuses the portfolio screenshots.
- *  `focus` picks the crop window for the phone preview: 'left' for
- *  left-aligned heroes, 'center' for centered ones (e.g. PyPyCode). */
+/** Hero auto-rotating project showcase — reuses the portfolio screenshots
+ *  plus dedicated mobile screenshots for the phone preview. */
 const HERO_PROJECTS = [
-  { src: '/mcc/mcc_homepage_new.webp', url: 'mavicollisioncenter.com', alt: 'Mavi Collision Center website built by ISHA Systems', focus: 'left' as const },
-  { src: '/nearinsanity/near_insanity_homepage.jpg', url: 'nearinsanity.com', alt: 'Near Insanity website built by ISHA Systems', focus: 'left' as const },
-  { src: '/ppc/ppc_homepage.jpg', url: 'pypycode.com', alt: 'PyPyCode.com website built by ISHA Systems', focus: 'center' as const },
+  { src: '/mcc/mcc_homepage_new.webp', mobile: '/mobile-previews/mavi-mobile.png', url: 'mavicollisioncenter.com', alt: 'Mavi Collision Center website built by ISHA Systems' },
+  { src: '/nearinsanity/near_insanity_homepage.jpg', mobile: '/mobile-previews/near-insanity-mobile.png', url: 'nearinsanity.com', alt: 'Near Insanity website built by ISHA Systems' },
+  { src: '/ppc/ppc_homepage.jpg', mobile: '/mobile-previews/pypycode-mobile.png', url: 'pypycode.com', alt: 'PyPyCode.com website built by ISHA Systems' },
 ];
 
 export const Home: React.FC<HomeProps> = ({ setCurrentTab }) => {
@@ -267,22 +266,18 @@ export const Home: React.FC<HomeProps> = ({ setCurrentTab }) => {
                 ))}
               </div>
 
-              {/* Overlapping mobile phone preview — synced to active project */}
-              <div className="absolute -bottom-4 -right-2 sm:-right-4 z-20 w-[120px] sm:w-[136px] rounded-[20px] border-[3px] border-slate-900 bg-slate-900 p-[3px] shadow-2xl overflow-hidden">
-                <div className="w-8 h-1 bg-slate-700 rounded-full mx-auto my-1" />
-                <div className="rounded-[15px] overflow-hidden bg-white" style={{ height: '168px' }}>
-                  <img
-                    src={HERO_PROJECTS[activeSlide].src}
-                    alt=""
-                    aria-hidden="true"
-                    className="block"
-                    style={{
-                      width: '220%',
-                      maxWidth: 'none',
-                      height: 'auto',
-                      marginLeft: HERO_PROJECTS[activeSlide].focus === 'center' ? '-60%' : 0,
-                    }}
-                  />
+              {/* Overlapping iPhone-style mobile preview — real mobile screenshots */}
+              <div className="absolute -bottom-6 -right-3 z-20 w-[150px] sm:w-[170px]">
+                <div className="relative rounded-[26px] border-[5px] border-slate-900 bg-slate-900 shadow-2xl overflow-hidden">
+                  <div className="relative rounded-[21px] overflow-hidden bg-white">
+                    <img
+                      src={HERO_PROJECTS[activeSlide].mobile}
+                      alt={`${HERO_PROJECTS[activeSlide].url} on mobile`}
+                      className="w-full h-auto block"
+                    />
+                    {/* Dynamic Island */}
+                    <div className="absolute top-1.5 left-1/2 -translate-x-1/2 w-11 h-[7px] bg-slate-900 rounded-full" />
+                  </div>
                 </div>
               </div>
 
