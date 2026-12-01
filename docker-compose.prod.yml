@@ -28,12 +28,7 @@ services:
       - .env
     networks:
       - ishasystems-network
-      - postal
 
 networks:
   ishasystems-network:
     driver: bridge
-  # Postal's network, so the backend can reach postal-smtp-1:25 directly.
-  postal:
-    external: true
-    name: postal_default
