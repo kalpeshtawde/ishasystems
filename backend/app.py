@@ -2,6 +2,7 @@ from flask import Flask, request, jsonify
 from flask_cors import CORS
 import smtplib
 import socket
+import ssl
 from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
 import os
@@ -22,6 +23,11 @@ SMTP_USER = os.getenv('SMTP_USER')
 SMTP_PASS = os.getenv('SMTP_PASS')
 EMAIL_FROM = os.getenv('EMAIL_FROM', SMTP_USER)
 EMAIL_TO = os.getenv('EMAIL_TO', SMTP_USER)
+
+# Optional SMTP TLS controls (for a local mail server like Postal reached via
+# the Docker gateway IP, where the certificate's hostname differs).
+SMTP_NO_TLS = os.getenv('SMTP_NO_TLS', '').lower() in ('1', 'true', 'yes')
+SMTP_TLS_HOSTNAME = os.getenv('SMTP_TLS_HOSTNAME')  # verify cert against this name
 
 # Unsubscribe API configuration
 UNSUBSCRIBE_API_URL = os.getenv('UNSUBSCRIBE_API_URL', 'http://100.122.15.22:8000/unsubscribe')
@@ -221,7 +227,18 @@ This email was sent from the Isha Systems website contact form.
             print('[contact] Email sent via HTTPS API', flush=True)
         else:
             with SMTPv4(SMTP_HOST, SMTP_PORT, timeout=15) as server:
-                server.starttls()
+                if not SMTP_NO_TLS:
+                    if SMTP_TLS_HOSTNAME:
+                        # Connect to the local IP but verify the certificate
+                        # against the real hostname (e.g. mail.ishasystems.com).
+                        original_host = server._host
+                        server._host = SMTP_TLS_HOSTNAME
+                        try:
+                            server.starttls(context=ssl.create_default_context())
+                        finally:
+                            server._host = original_host
+                    else:
+                        server.starttls()
                 server.login(SMTP_USER, SMTP_PASS)
                 server.send_message(msg)
             print('[contact] Email sent via SMTP', flush=True)
