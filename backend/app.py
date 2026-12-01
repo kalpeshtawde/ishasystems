@@ -1,6 +1,7 @@
 from flask import Flask, request, jsonify
 from flask_cors import CORS
 import smtplib
+import socket
 from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
 import os
@@ -25,6 +26,20 @@ EMAIL_TO = os.getenv('EMAIL_TO', SMTP_USER)
 # Unsubscribe API configuration
 UNSUBSCRIBE_API_URL = os.getenv('UNSUBSCRIBE_API_URL', 'http://100.122.15.22:8000/unsubscribe')
 UNSUBSCRIBE_API_KEY = os.getenv('UNSUBSCRIBE_API_KEY', '6e2356ea367d2f17739b09744309f579a130382f1acb859512ddf56695310b85')
+
+
+class SMTPv4(smtplib.SMTP):
+    """SMTP client that forces IPv4.
+
+    Docker containers frequently lack working IPv6 egress; smtplib then
+    resolves the host to an AAAA record and hangs until the socket timeout
+    ("timed out" in the logs) even though the host machine can reach the
+    same server over IPv4.
+    """
+
+    def _get_socket(self, host, port, timeout):
+        ipv4 = socket.gethostbyname(host)
+        return socket.create_connection((ipv4, port), timeout, self.source_address)
 
 
 @app.route('/api/health', methods=['GET'])
@@ -158,7 +173,7 @@ This email was sent from the Isha Systems website contact form.
         # form reports an honest success/failure. The socket timeout plus
         # gunicorn's 60s worker timeout keep a slow SMTP server from causing
         # the 502s that an unbounded call used to trigger.
-        with smtplib.SMTP(SMTP_HOST, SMTP_PORT, timeout=15) as server:
+        with SMTPv4(SMTP_HOST, SMTP_PORT, timeout=15) as server:
             server.starttls()
             server.login(SMTP_USER, SMTP_PASS)
             server.send_message(msg)
@@ -171,7 +186,7 @@ This email was sent from the Isha Systems website contact form.
         }), 200
 
     except Exception as e:
-        print(f'[contact] Error sending email: {str(e)}', flush=True)
+        print(f'[contact] Error sending email: {type(e).__name__}: {e}', flush=True)
         return jsonify({
             'success': False,
             'error': 'Failed to send email. Please try again later.'
