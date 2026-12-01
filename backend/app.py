@@ -154,20 +154,16 @@ This email was sent from the Isha Systems website contact form.
         msg.attach(part1)
         msg.attach(part2)
 
-        # Send email via SMTP in a background thread so the endpoint returns
-        # immediately — a slow/unreachable SMTP server must never hold the
-        # request past gunicorn's worker timeout (which surfaced as 502s).
-        def _send_email():
-            try:
-                with smtplib.SMTP(SMTP_HOST, SMTP_PORT, timeout=15) as server:
-                    server.starttls()
-                    server.login(SMTP_USER, SMTP_PASS)
-                    server.send_message(msg)
-                print(f'[contact] Email sent successfully from {email}', flush=True)
-            except Exception as e:
-                print(f'[contact] Failed to send email: {str(e)}', flush=True)
+        # Send email via SMTP synchronously (with a hard 15s timeout) so the
+        # form reports an honest success/failure. The socket timeout plus
+        # gunicorn's 60s worker timeout keep a slow SMTP server from causing
+        # the 502s that an unbounded call used to trigger.
+        with smtplib.SMTP(SMTP_HOST, SMTP_PORT, timeout=15) as server:
+            server.starttls()
+            server.login(SMTP_USER, SMTP_PASS)
+            server.send_message(msg)
 
-        threading.Thread(target=_send_email, daemon=True).start()
+        print(f'[contact] Email sent successfully from {email}', flush=True)
 
         return jsonify({
             'success': True,
@@ -175,7 +171,7 @@ This email was sent from the Isha Systems website contact form.
         }), 200
 
     except Exception as e:
-        print(f'Error sending email: {str(e)}')
+        print(f'[contact] Error sending email: {str(e)}', flush=True)
         return jsonify({
             'success': False,
             'error': 'Failed to send email. Please try again later.'
