@@ -27,6 +27,51 @@ EMAIL_TO = os.getenv('EMAIL_TO', SMTP_USER)
 UNSUBSCRIBE_API_URL = os.getenv('UNSUBSCRIBE_API_URL', 'http://100.122.15.22:8000/unsubscribe')
 UNSUBSCRIBE_API_KEY = os.getenv('UNSUBSCRIBE_API_KEY', '6e2356ea367d2f17739b09744309f579a130382f1acb859512ddf56695310b85')
 
+# HTTPS email providers (used when SMTP egress is blocked for containers).
+RESEND_API_KEY = os.getenv('RESEND_API_KEY')
+SENDGRID_API_KEY = os.getenv('SENDGRID_API_KEY')
+MAILGUN_API_KEY = os.getenv('MAILGUN_API_KEY')
+MAILGUN_DOMAIN = os.getenv('MAILGUN_DOMAIN')
+
+
+def send_email_via_api(subject, text, html, reply_to):
+    """Send an email over HTTPS (443). Returns True if a provider is configured
+    and accepted the message; raises on provider errors. Returns False when no
+    provider key is set (caller then falls back to SMTP)."""
+    if RESEND_API_KEY:
+        r = requests.post(
+            'https://api.resend.com/emails',
+            headers={'Authorization': f'Bearer {RESEND_API_KEY}', 'Content-Type': 'application/json'},
+            json={'from': EMAIL_FROM, 'to': [EMAIL_TO], 'subject': subject,
+                  'text': text, 'html': html, 'reply_to': reply_to},
+            timeout=20,
+        )
+    elif SENDGRID_API_KEY:
+        r = requests.post(
+            'https://api.sendgrid.com/v3/mail/send',
+            headers={'Authorization': f'Bearer {SENDGRID_API_KEY}', 'Content-Type': 'application/json'},
+            json={'personalizations': [{'to': [{'email': EMAIL_TO}]}],
+                  'from': {'email': EMAIL_FROM}, 'reply_to': {'email': reply_to},
+                  'subject': subject,
+                  'content': [{'type': 'text/plain', 'value': text},
+                              {'type': 'text/html', 'value': html}]},
+            timeout=20,
+        )
+    elif MAILGUN_API_KEY and MAILGUN_DOMAIN:
+        r = requests.post(
+            f'https://api.mailgun.net/v3/{MAILGUN_DOMAIN}/messages',
+            auth=('api', MAILGUN_API_KEY),
+            data={'from': EMAIL_FROM, 'to': EMAIL_TO, 'subject': subject,
+                  'text': text, 'html': html, 'h:Reply-To': reply_to},
+            timeout=20,
+        )
+    else:
+        return False
+
+    if r.status_code >= 300:
+        raise RuntimeError(f'email API {r.status_code}: {r.text[:200]}')
+    return True
+
 
 class SMTPv4(smtplib.SMTP):
     """SMTP client that forces IPv4.
@@ -169,14 +214,17 @@ This email was sent from the Isha Systems website contact form.
         msg.attach(part1)
         msg.attach(part2)
 
-        # Send email via SMTP synchronously (with a hard 15s timeout) so the
-        # form reports an honest success/failure. The socket timeout plus
-        # gunicorn's 60s worker timeout keep a slow SMTP server from causing
-        # the 502s that an unbounded call used to trigger.
-        with SMTPv4(SMTP_HOST, SMTP_PORT, timeout=15) as server:
-            server.starttls()
-            server.login(SMTP_USER, SMTP_PASS)
-            server.send_message(msg)
+        # Prefer an HTTPS email API when configured — container SMTP egress (587)
+        # is often blocked even when the host can reach it. Otherwise fall back
+        # to SMTP with a hard 15s timeout so the form reports honestly.
+        if send_email_via_api(msg['Subject'], text_content, html_content, email):
+            print('[contact] Email sent via HTTPS API', flush=True)
+        else:
+            with SMTPv4(SMTP_HOST, SMTP_PORT, timeout=15) as server:
+                server.starttls()
+                server.login(SMTP_USER, SMTP_PASS)
+                server.send_message(msg)
+            print('[contact] Email sent via SMTP', flush=True)
 
         print(f'[contact] Email sent successfully from {email}', flush=True)
 
