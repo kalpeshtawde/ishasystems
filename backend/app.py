@@ -27,6 +27,7 @@ EMAIL_TO = os.getenv('EMAIL_TO', SMTP_USER)
 # Optional SMTP TLS controls (for a local mail server like Postal reached via
 # the Docker gateway IP, where the certificate's hostname differs).
 SMTP_NO_TLS = os.getenv('SMTP_NO_TLS', '').lower() in ('1', 'true', 'yes')
+SMTP_NO_AUTH = os.getenv('SMTP_NO_AUTH', '').lower() in ('1', 'true', 'yes')  # e.g. local relay
 SMTP_TLS_HOSTNAME = os.getenv('SMTP_TLS_HOSTNAME')  # verify cert against this name
 
 # Unsubscribe API configuration
@@ -239,7 +240,7 @@ This email was sent from the Isha Systems website contact form.
                             server._host = original_host
                     else:
                         server.starttls()
-                server.login(SMTP_USER, SMTP_PASS)
+                server.login(SMTP_USER, SMTP_PASS) if not SMTP_NO_AUTH else None
                 server.send_message(msg)
             print('[contact] Email sent via SMTP', flush=True)
 
