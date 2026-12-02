@@ -29,6 +29,22 @@ services:
     networks:
       - ishasystems-network
 
+  # Relay that forwards to Zoho SMTP (container egress on 587 works, and
+  # Docker-network traffic bypasses the host firewall entirely).
+  mailrelay:
+    image: boky/postfix
+    container_name: ishasystems-mailrelay
+    restart: unless-stopped
+    environment:
+      RELAYHOST: "[smtp.zoho.com]:587"
+      POSTFIX_smtp_sasl_auth_enable: "yes"
+      POSTFIX_smtp_sasl_password_maps: "static:support@ishasystems.com:${ZOHO_APP_PASSWORD}"
+      POSTFIX_smtp_tls_security_level: "encrypt"
+      POSTFIX_smtp_sasl_security_options: "noanonymous"
+      ALLOWED_SENDER_DOMAINS: "ishasystems.com"
+    networks:
+      - ishasystems-network
+
 networks:
   ishasystems-network:
     driver: bridge
