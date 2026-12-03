@@ -172,7 +172,7 @@ export const translations = {
       testi1Quote:
         "Site was live in 7 days and we started showing up on Google's front page. Zero technical stress — they handle everything.",
       testi1Name: 'Mavi Collision Center',
-      testi1Role: 'Auto Body Shop · Austin, TX',
+      testi1Role: 'Auto Body Shop · Roswell, GA',
       testi2Quote:
         'From domain to email to hosting, everything just works. Updates get handled fast — no waiting on an agency.',
       testi2Name: 'League of Tennis',
@@ -633,7 +633,7 @@ export const translations = {
       testi1Quote:
         'El sitio estuvo en línea en 7 días y empezamos a aparecer en la primera página de Google. Cero estrés técnico — ellos se encargan de todo.',
       testi1Name: 'Mavi Collision Center',
-      testi1Role: 'Taller de Carrocería · Austin, TX',
+      testi1Role: 'Taller de Carrocería · Roswell, GA',
       testi2Quote:
         'Desde el dominio hasta el correo y el alojamiento, todo simplemente funciona. Las actualizaciones se hacen rápido — sin esperar a una agencia.',
       testi2Name: 'League of Tennis',
