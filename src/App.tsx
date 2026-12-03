@@ -83,18 +83,6 @@ function App() {
     applySeo(currentTab, lang);
   }, [currentTab, lang]);
 
-  // GA4 page_view per tab. Runs after applySeo so the reported title is the
-  // localized one; the SPA never reloads, so the default hit alone would
-  // only ever report the first page.
-  useEffect(() => {
-    const w = window as unknown as { gtag?: (...args: unknown[]) => void };
-    w.gtag?.('event', 'page_view', {
-      page_title: document.title,
-      page_location: window.location.href,
-      page_path: `/#${currentTab}`,
-    });
-  }, [currentTab]);
-
   // Tawk.to live chat: homepage only — hidden on other pages.
   useEffect(() => {
     setTawkVisibility(currentTab === 'home');
