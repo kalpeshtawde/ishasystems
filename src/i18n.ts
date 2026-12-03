@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import { createContext, useContext } from 'react';
 
 export type Lang = 'en' | 'es';
 
@@ -929,38 +929,14 @@ export const translations = {
 
 type Translation = (typeof translations)['en'];
 
-interface LanguageContextValue {
+export interface LanguageContextValue {
   lang: Lang;
   setLang: (lang: Lang) => void;
   toggleLang: () => void;
   t: Translation;
 }
 
-const LanguageContext = createContext<LanguageContextValue | undefined>(undefined);
-
-export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [lang, setLangState] = useState<Lang>(() => {
-    const stored = localStorage.getItem('lang');
-    return stored === 'es' || stored === 'en' ? stored : 'en';
-  });
-
-  useEffect(() => {
-    localStorage.setItem('lang', lang);
-    document.documentElement.lang = lang;
-  }, [lang]);
-
-  const setLang = (next: Lang) => setLangState(next);
-  const toggleLang = () => setLangState((prev) => (prev === 'en' ? 'es' : 'en'));
-
-  const value: LanguageContextValue = {
-    lang,
-    setLang,
-    toggleLang,
-    t: translations[lang],
-  };
-
-  return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
-};
+export const LanguageContext = createContext<LanguageContextValue | undefined>(undefined);
 
 export const useLanguage = (): LanguageContextValue => {
   const ctx = useContext(LanguageContext);
