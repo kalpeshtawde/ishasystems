@@ -114,6 +114,7 @@ export const TermsOfService: React.FC = () => {
               <li><strong>{p.emailLabel}</strong> <a href="mailto:support@ishasystems.com" className="text-[#f97316] hover:underline">support@ishasystems.com</a></li>
               <li><strong>{p.websiteLabel}</strong> ishasystems.com</li>
               <li><strong>{p.businessLabel}</strong> ISHA Systems LLC</li>
+              <li><strong>{p.regLabel}</strong> {p.regValue}</li>
             </ul>
           </section>
         </div>

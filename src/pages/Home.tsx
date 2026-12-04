@@ -419,7 +419,6 @@ export const Home: React.FC<HomeProps> = ({ setCurrentTab }) => {
                 { feature: t.home.domainTitle, square: '$20/yr', wix: '$15/yr' },
                 { feature: t.home.seoTitle, square: '$500+/yr', wix: '$500+/yr' },
                 { feature: t.home.sslTitle, square: '$100/yr', wix: '$100/yr' },
-                { feature: t.home.emailTitle, square: '$96/yr', wix: '$60/yr' },
                 { feature: t.home.hostingTitle, square: '$200+/yr', wix: '$200+/yr' },
               ].map((row) => {
                 return (
