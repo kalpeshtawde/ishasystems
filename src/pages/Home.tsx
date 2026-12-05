@@ -535,7 +535,7 @@ export const Home: React.FC<HomeProps> = ({ setCurrentTab }) => {
       </section> */}
 
       {/* ── Feature Showcase ── */}
-      <section className="py-20 lg:py-24" style={{ background: 'linear-gradient(180deg, #f8fafc 0%, #ffffff 100%)' }}>
+      <section className="py-20 lg:py-24 bg-[#f8fafc] border-y border-[#e2edf7]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10">
             <span className="inline-block bg-[#0f1f4d] text-white text-xs font-bold tracking-widest uppercase px-4 py-1.5 rounded-full mb-5">
