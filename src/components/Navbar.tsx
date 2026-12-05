@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { useLanguage } from '../i18n';
 
@@ -42,6 +42,35 @@ const LanguageToggle: React.FC = () => {
 export const Navbar: React.FC<NavbarProps> = ({ currentTab, setCurrentTab }) => {
   const { t } = useLanguage();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const lastScrollY = useRef(0);
+
+  // Show a shadow once the page scrolls, and tuck the header away while
+  // scrolling down so it doesn't eat mobile viewport. Any upward scroll
+  // brings it back; an open mobile menu keeps it pinned.
+  useEffect(() => {
+    lastScrollY.current = window.scrollY;
+
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 8);
+
+      if (menuOpen || y < 120) {
+        setHidden(false);
+      } else if (y > lastScrollY.current + 4) {
+        setHidden(true);
+      } else if (y < lastScrollY.current - 4) {
+        setHidden(false);
+      }
+
+      lastScrollY.current = y;
+    };
+
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [menuOpen]);
 
   // Navigate then close the mobile menu
   const handleNav = (tab: string) => {
@@ -50,8 +79,8 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTab, setCurrentTab }) => 
   };
 
   return (
-    <header>
-    <nav className="bg-white sticky top-0 z-50 border-b border-[#e2edf7]" aria-label="Primary">
+    <header className={`sticky top-0 z-50 transition-transform duration-300 will-change-transform ${hidden ? '-translate-y-full' : 'translate-y-0'}`}>
+    <nav className={`bg-white border-b border-[#e2edf7] transition-shadow duration-300 ${scrolled ? 'shadow-[0_6px_24px_rgba(15,31,77,0.10)]' : 'shadow-none'}`} aria-label="Primary">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           <div
