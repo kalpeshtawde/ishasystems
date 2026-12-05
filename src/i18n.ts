@@ -12,6 +12,7 @@ export const translations = {
     nav: {
       pricing: 'Pricing',
       portfolio: 'Portfolio',
+      contact: 'Contact Us',
       getStarted: 'GET STARTED',
     },
     home: {
@@ -314,7 +315,7 @@ export const translations = {
       tag: 'NO COMMITMENT REQUIRED',
       title: "Let's Build Your Website",
       sub:
-        "Tell us about your business. We'll build your complete website for $0 upfront — just $19.99/month, everything included.",
+        "Tell us about your business. We'll build your complete website for $0 upfront.",
       pill1: '✅ $0 Setup Fee',
       pill2: '✅ $19.99/mo All-Inclusive',
       pill3: '✅ Live in 7 Days',
@@ -351,6 +352,11 @@ export const translations = {
       sendRequest: 'Send My Request',
       errorMsg: 'Something went wrong sending your request. Please try again or email support@ishasystems.com.',
       privacy: "We'll never share your information. No payment required to get started.",
+      chatNow: 'Chat now',
+      messageUs: 'Message us',
+      or: 'Or',
+      whatsapp: 'WhatsApp',
+      messenger: 'Messenger',
       prefCallTitle: 'Prefer a Call?',
       prefCallDesc: 'Book a free 15-min discovery call directly on our calendar.',
       prefCallLink: 'Schedule a Call →',
@@ -388,6 +394,9 @@ export const translations = {
       subtitle: 'Knows our pricing, terms & privacy pages',
       pillLong: 'Ask about pricing, terms & privacy',
       pillShort: 'Ask AI',
+      talkHuman: 'Prefer to chat directly?',
+      whatsapp: 'WhatsApp',
+      messenger: 'Messenger',
       welcome:
         "Hi! I'm the ISHA Systems assistant. Ask me anything about our plans, pricing, terms, or privacy policy.",
       placeholder: 'Ask about pricing, terms or privacy…',
@@ -505,6 +514,7 @@ export const translations = {
     nav: {
       pricing: 'Precios',
       portfolio: 'Portafolio',
+      contact: 'Contáctanos',
       getStarted: 'EMPEZAR',
     },
     home: {
@@ -807,7 +817,7 @@ export const translations = {
       tag: 'SIN COMPROMISO',
       title: 'Construyamos Tu Sitio Web',
       sub:
-        'Cuéntanos sobre tu negocio. Construiremos tu sitio web completo por $0 inicial — solo $19.99/mes, todo incluido.',
+        'Cuéntanos sobre tu negocio. Construiremos tu sitio web completo por $0 inicial.',
       pill1: '✅ $0 de Costo Inicial',
       pill2: '✅ $19.99/mes Todo Incluido',
       pill3: '✅ En Línea en 7 Días',
@@ -844,6 +854,11 @@ export const translations = {
       sendRequest: 'Enviar Mi Solicitud',
       errorMsg: 'Hubo un problema al enviar tu solicitud. Inténtalo de nuevo o escribe a support@ishasystems.com.',
       privacy: 'Nunca compartiremos tu información. No se requiere pago para comenzar.',
+      chatNow: 'Chatear ahora',
+      messageUs: 'Escríbenos',
+      or: 'O',
+      whatsapp: 'WhatsApp',
+      messenger: 'Messenger',
       prefCallTitle: '¿Prefieres una Llamada?',
       prefCallDesc: 'Reserva una llamada gratuita de 15 min directamente en nuestro calendario.',
       prefCallLink: 'Programar una Llamada →',
@@ -881,6 +896,9 @@ export const translations = {
       subtitle: 'Conoce nuestras páginas de precios, términos y privacidad',
       pillLong: 'Pregunta sobre precios, términos y privacidad',
       pillShort: 'Preguntar',
+      talkHuman: '¿Prefieres chatear directamente?',
+      whatsapp: 'WhatsApp',
+      messenger: 'Messenger',
       welcome:
         '¡Hola! Soy el asistente de ISHA Systems. Pregúntame lo que quieras sobre nuestros planes, precios, términos o política de privacidad.',
       placeholder: 'Pregunta sobre precios, términos o privacidad…',

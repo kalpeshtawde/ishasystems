@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { CheckCircle2, Loader2, Phone, Mail } from 'lucide-react';
 import { useLanguage } from '../i18n';
+import { MessengerIcon, WhatsAppIcon } from '../components/BrandIcons';
+import { MESSENGER_URL, WHATSAPP_URL } from '../links';
 
 export const Contact: React.FC = () => {
   const { t } = useLanguage();
@@ -69,9 +71,90 @@ export const Contact: React.FC = () => {
             <h1 className="text-[36px] font-bold text-[#0f1f4d] mb-4" style={{ fontFamily: 'Plus Jakarta Sans, sans-serif' }}>
               {t.contact.title}
             </h1>
-            <p className="text-[#64748b] text-[15px] mb-8" style={{ fontFamily: 'DM Sans, sans-serif', lineHeight: 1.6 }}>
+            <p className="text-[#64748b] text-[15px] mb-6" style={{ fontFamily: 'DM Sans, sans-serif', lineHeight: 1.6 }}>
               {t.contact.sub}
             </p>
+
+            {/* Quick contact methods */}
+            <div className="grid grid-cols-2 gap-3 mb-6">
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-3 rounded-xl border border-[#e2edf7] bg-white p-3 shadow-sm hover:shadow-md hover:border-[#25D366] transition-all"
+              >
+                <span className="h-9 w-9 rounded-full bg-[#25D366]/10 text-[#25D366] flex items-center justify-center flex-shrink-0">
+                  <WhatsAppIcon className="h-5 w-5" />
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-[#0f1f4d] text-[13px] font-bold" style={{ fontFamily: 'Plus Jakarta Sans, sans-serif' }}>
+                    {t.contact.whatsapp}
+                  </span>
+                  <span className="block text-[#64748b] text-[11.5px]" style={{ fontFamily: 'DM Sans, sans-serif' }}>
+                    {t.contact.chatNow}
+                  </span>
+                </span>
+              </a>
+              <a
+                href={MESSENGER_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-3 rounded-xl border border-[#e2edf7] bg-white p-3 shadow-sm hover:shadow-md hover:border-[#0084FF] transition-all"
+              >
+                <span className="h-9 w-9 rounded-full bg-[#0084FF]/10 text-[#0084FF] flex items-center justify-center flex-shrink-0">
+                  <MessengerIcon className="h-5 w-5" />
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-[#0f1f4d] text-[13px] font-bold" style={{ fontFamily: 'Plus Jakarta Sans, sans-serif' }}>
+                    {t.contact.messenger}
+                  </span>
+                  <span className="block text-[#64748b] text-[11.5px]" style={{ fontFamily: 'DM Sans, sans-serif' }}>
+                    {t.contact.messageUs}
+                  </span>
+                </span>
+              </a>
+              <a
+                href="tel:+14047020806"
+                className="flex items-center gap-3 rounded-xl border border-[#e2edf7] bg-white p-3 shadow-sm hover:shadow-md hover:border-[#EA580C] transition-all"
+              >
+                <span className="h-9 w-9 rounded-full bg-[#EA580C]/10 text-[#EA580C] flex items-center justify-center flex-shrink-0">
+                  <Phone className="h-5 w-5" />
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-[#0f1f4d] text-[13px] font-bold" style={{ fontFamily: 'Plus Jakarta Sans, sans-serif' }}>
+                    {t.contact.phoneLabel}
+                  </span>
+                  <span className="block text-[#64748b] text-[11px] leading-tight" style={{ fontFamily: 'DM Sans, sans-serif' }}>
+                    +1 404-702-0806
+                  </span>
+                </span>
+              </a>
+              <a
+                href="mailto:support@ishasystems.com"
+                className="flex items-center gap-3 rounded-xl border border-[#e2edf7] bg-white p-3 shadow-sm hover:shadow-md hover:border-[#EA580C] transition-all"
+              >
+                <span className="h-9 w-9 rounded-full bg-[#EA580C]/10 text-[#EA580C] flex items-center justify-center flex-shrink-0">
+                  <Mail className="h-5 w-5" />
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-[#0f1f4d] text-[13px] font-bold" style={{ fontFamily: 'Plus Jakarta Sans, sans-serif' }}>
+                    {t.contact.emailLabel}
+                  </span>
+                  <span className="block text-[#64748b] text-[11px] leading-tight" style={{ fontFamily: 'DM Sans, sans-serif' }}>
+                    support@<wbr />ishasystems.com
+                  </span>
+                </span>
+              </a>
+            </div>
+
+            {/* Divider */}
+            <div className="flex items-center gap-3 mb-6">
+              <div className="h-px flex-1 bg-[#e2edf7]" />
+              <span className="text-[#94a3b8] text-[11px] font-bold tracking-[0.2em] uppercase" style={{ fontFamily: 'DM Sans, sans-serif' }}>
+                {t.contact.or}
+              </span>
+              <div className="h-px flex-1 bg-[#e2edf7]" />
+            </div>
 
             {/* Contact Form */}
             <div className="bg-white rounded-xl p-6 shadow-lg" style={{ border: '1px solid #e5e7eb' }}>
@@ -179,32 +262,6 @@ export const Contact: React.FC = () => {
                   )}
                 </form>
               )}
-            </div>
-
-            {/* Contact Details */}
-            <div className="flex flex-wrap gap-8 mt-6">
-              <div className="flex items-center gap-3">
-                <div className="w-11 h-11 rounded-full flex items-center justify-center bg-white shadow-sm">
-                  <Phone className="h-5 w-5 text-[#C84B2D]" />
-                </div>
-                <div>
-                  <div className="text-[#0f1f4d] font-semibold text-[16px]" style={{ fontFamily: 'Plus Jakarta Sans, sans-serif' }}>{t.contact.phoneLabel}</div>
-                  <a href="tel:+14047020806" className="text-[#64748b] text-[15px] hover:text-[#C84B2D] transition-colors" style={{ fontFamily: 'DM Sans, sans-serif' }}>
-                    +1 404-702-0806
-                  </a>
-                </div>
-              </div>
-              <div className="flex items-center gap-3">
-                <div className="w-11 h-11 rounded-full flex items-center justify-center bg-white shadow-sm">
-                  <Mail className="h-5 w-5 text-[#C84B2D]" />
-                </div>
-                <div>
-                  <div className="text-[#0f1f4d] font-semibold text-[16px]" style={{ fontFamily: 'Plus Jakarta Sans, sans-serif' }}>{t.contact.emailLabel}</div>
-                  <a href="mailto:support@ishasystems.com" className="text-[#64748b] text-[15px] hover:text-[#C84B2D] transition-colors" style={{ fontFamily: 'DM Sans, sans-serif' }}>
-                    support@ishasystems.com
-                  </a>
-                </div>
-              </div>
             </div>
           </div>
         </div>

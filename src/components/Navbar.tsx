@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Menu, Phone, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { useLanguage } from '../i18n';
 
 interface NavbarProps {
@@ -76,13 +76,12 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTab, setCurrentTab }) => 
               >
                 {t.nav.portfolio}
               </button>
-              <a
-                href="tel:+14047020806"
-                className="flex items-center gap-1.5 text-sm font-semibold text-[#374151] hover:text-[#EA580C] transition-colors"
+              <button
+                onClick={() => handleNav('contact')}
+                className={`text-sm font-medium transition-colors ${currentTab === 'contact' ? 'text-[#0ea5e9]' : 'text-[#374151] hover:text-[#0ea5e9]'}`}
               >
-                <Phone className="h-4 w-4" />
-                +1 404-702-0806
-              </a>
+                {t.nav.contact}
+              </button>
               <button
                 onClick={() => handleNav('contact')}
                 className="bg-[#EA580C] hover:bg-[#C2410C] text-white text-sm font-bold px-6 py-2.5 rounded-lg transition-all shadow-md"
@@ -120,13 +119,12 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTab, setCurrentTab }) => 
           >
             {t.nav.portfolio}
           </button>
-          <a
-            href="tel:+14047020806"
-            className="flex items-center gap-1.5 text-sm font-semibold text-[#374151] py-2"
+          <button
+            onClick={() => handleNav('contact')}
+            className={`text-left text-sm font-medium py-2 transition-colors ${currentTab === 'contact' ? 'text-[#0ea5e9]' : 'text-[#374151] hover:text-[#0ea5e9]'}`}
           >
-            <Phone className="h-4 w-4" />
-            +1 404-702-0806
-          </a>
+            {t.nav.contact}
+          </button>
           <button
             onClick={() => handleNav('contact')}
             className="bg-[#EA580C] hover:bg-[#C2410C] text-white text-sm font-bold px-6 py-2.5 rounded-lg transition-all shadow-md text-center mt-1"

@@ -1,6 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { MessageCircle, RotateCcw, Send, X } from 'lucide-react';
 import { useLanguage } from '../i18n';
+import { MessengerIcon, WhatsAppIcon } from './BrandIcons';
+import { MESSENGER_URL, WHATSAPP_URL } from '../links';
 
 type ChatMessage = { role: 'user' | 'assistant'; content: string };
 type Block = { type: 'p' | 'ul' | 'ol'; lines: string[] };
@@ -266,6 +268,31 @@ export const ChatWidget: React.FC = () => {
           </div>
 
           <div className="border-t border-[#e2edf7] bg-white px-3 pt-2.5 pb-2">
+            <div className="flex flex-wrap items-center justify-center gap-2 mb-2">
+              <span className="text-[11px] text-[#94a3b8]" style={{ fontFamily: 'DM Sans, sans-serif' }}>
+                {t.chat.talkHuman}
+              </span>
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 rounded-full bg-[#25D366]/10 text-[#128C4A] px-2.5 py-1 text-[11px] font-semibold hover:bg-[#25D366]/20 transition-colors"
+                style={{ fontFamily: 'DM Sans, sans-serif' }}
+              >
+                <WhatsAppIcon className="h-3 w-3" />
+                {t.chat.whatsapp}
+              </a>
+              <a
+                href={MESSENGER_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 rounded-full bg-[#0084FF]/10 text-[#0068cc] px-2.5 py-1 text-[11px] font-semibold hover:bg-[#0084FF]/20 transition-colors"
+                style={{ fontFamily: 'DM Sans, sans-serif' }}
+              >
+                <MessengerIcon className="h-3 w-3" />
+                {t.chat.messenger}
+              </a>
+            </div>
             <div className="flex items-end gap-2">
               <textarea
                 ref={inputRef}
