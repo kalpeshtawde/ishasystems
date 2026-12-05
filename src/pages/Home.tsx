@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowRight, Clock, CheckCircle2, Lock, Gift, Check, Star } from 'lucide-react';
+import { ArrowRight, ChevronLeft, ChevronRight, Clock, CheckCircle2, Lock, Gift, Check, Star } from 'lucide-react';
 import { useLanguage } from '../i18n';
+import { MessengerIcon, WhatsAppIcon } from '../components/BrandIcons';
 
 interface HomeProps {
   setCurrentTab: (tab: string) => void;
@@ -14,10 +15,177 @@ const HERO_PROJECTS = [
   { src: '/ppc/ppc_homepage.jpg', mobile: '/mobile-previews/pypycode-mobile.png', url: 'pypycode.com', alt: 'PyPyCode.com website built by ISHA Systems' },
 ];
 
+const MOCK_CARD = 'rounded-[22px] border border-[#e2edf7] bg-white shadow-[0_24px_60px_rgba(15,31,77,0.14)]';
+
+/** Decorative mockups for the feature tabs. */
+const FeatureVisual: React.FC<{ id: string; aiQuestion: string; aiAnswer: string }> = ({ id, aiQuestion, aiAnswer }) => {
+  if (id === 'ai') {
+    return (
+      <div className={`${MOCK_CARD} overflow-hidden`}>
+        <div className="bg-[#0f1f4d] px-4 py-3 flex items-center gap-2.5">
+          <span className="h-7 w-7 rounded-full bg-[#EA580C] flex items-center justify-center text-white text-[11px] font-bold">AI</span>
+          <span className="text-white text-[12px] font-semibold" style={{ fontFamily: 'DM Sans, sans-serif' }}>ISHA Assistant</span>
+          <span className="ml-auto h-2 w-2 rounded-full bg-[#10b981]" />
+        </div>
+        <div className="p-4 space-y-2.5 bg-[#f8fafc]">
+          <div className="ml-auto max-w-[85%] rounded-xl rounded-br-sm bg-[#0f1f4d] text-white text-[11.5px] px-3 py-2" style={{ fontFamily: 'DM Sans, sans-serif' }}>
+            {aiQuestion}
+          </div>
+          <div className="max-w-[92%] rounded-xl rounded-bl-sm bg-white border border-[#e2edf7] text-[#0f1f4d] text-[11.5px] px-3 py-2 leading-relaxed" style={{ fontFamily: 'DM Sans, sans-serif' }}>
+            {aiAnswer}
+          </div>
+          <div className="flex gap-2 pt-1">
+            <span className="inline-flex items-center gap-1 rounded-full bg-[#25D366]/10 text-[#128C4A] px-2 py-1 text-[10px] font-semibold">
+              <WhatsAppIcon className="h-3 w-3" /> WhatsApp
+            </span>
+            <span className="inline-flex items-center gap-1 rounded-full bg-[#0084FF]/10 text-[#0068cc] px-2 py-1 text-[10px] font-semibold">
+              <MessengerIcon className="h-3 w-3" /> Messenger
+            </span>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (id === 'design') {
+    return (
+      <div className={`${MOCK_CARD} overflow-hidden`}>
+        <div className="flex items-center gap-1.5 border-b border-[#e2edf7] bg-[#f8fafc] px-3 py-2.5">
+          <span className="h-2 w-2 rounded-full bg-[#f87171]" />
+          <span className="h-2 w-2 rounded-full bg-[#fbbf24]" />
+          <span className="h-2 w-2 rounded-full bg-[#34d399]" />
+          <span className="ml-2 rounded-md bg-white border border-[#e2edf7] px-2 py-0.5 text-[9px] text-[#94a3b8]">yourbusiness.com</span>
+        </div>
+        <div className="p-4">
+          <div className="rounded-xl p-4" style={{ background: 'linear-gradient(135deg, #0f1f4d, #1a3a6b)' }}>
+            <div className="h-2 w-14 rounded bg-white/30" />
+            <div className="mt-2.5 h-3 w-3/4 rounded bg-white/80" />
+            <div className="mt-1.5 h-2 w-1/2 rounded bg-white/40" />
+            <div className="mt-3 h-6 w-24 rounded-md bg-[#EA580C]" />
+          </div>
+          <div className="mt-3 flex items-center gap-2">
+            {['#0f1f4d', '#EA580C', '#0ea5e9', '#10b981'].map((color) => (
+              <span key={color} className="h-5 w-5 rounded-full border-2 border-white shadow" style={{ background: color }} />
+            ))}
+            <span className="ml-auto text-[9px] font-semibold tracking-widest text-[#94a3b8]">BRAND KIT</span>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (id === 'speed') {
+    const rows: [string, number][] = [['Performance', 98], ['SEO', 100], ['Accessibility', 96]];
+    return (
+      <div className={`${MOCK_CARD} p-5`}>
+        <div className="flex items-center gap-5">
+          <div className="relative h-24 w-24 flex-shrink-0 rounded-full grid place-items-center" style={{ background: 'conic-gradient(#10b981 0 98%, #e2edf7 0)' }}>
+            <div className="h-[76px] w-[76px] rounded-full bg-white grid place-items-center">
+              <span className="text-[22px] font-extrabold text-[#0f1f4d]" style={{ fontFamily: 'Plus Jakarta Sans, sans-serif' }}>98</span>
+            </div>
+          </div>
+          <div className="flex-1 space-y-3">
+            {rows.map(([label, value]) => (
+              <div key={label}>
+                <div className="flex justify-between text-[10px] font-semibold text-[#64748b] mb-1">
+                  <span>{label}</span>
+                  <span>{value}</span>
+                </div>
+                <div className="h-1.5 rounded-full bg-[#e2edf7]">
+                  <div className="h-1.5 rounded-full bg-[#10b981]" style={{ width: `${value}%` }} />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="mt-4 flex flex-wrap gap-2">
+          {['LCP 0.9s', 'CLS 0.01', 'Mobile friendly'].map((badge) => (
+            <span key={badge} className="rounded-full bg-[#10b981]/10 px-2.5 py-1 text-[10px] font-semibold text-[#0f6e56]">{badge}</span>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  if (id === 'hosting') {
+    return (
+      <div className={`${MOCK_CARD} p-5`}>
+        <div className="space-y-2.5">
+          {['Web server', 'Database', 'Backups'].map((label) => (
+            <div key={label} className="flex items-center gap-3 rounded-xl border border-[#e2edf7] bg-[#f8fafc] px-3 py-2.5">
+              <span className="h-8 w-8 rounded-lg bg-[#0ea5e9]/10 grid place-items-center">
+                <span className="h-2.5 w-2.5 rounded-sm border-2 border-[#0ea5e9]" />
+              </span>
+              <span className="text-[11.5px] font-semibold text-[#0f1f4d]" style={{ fontFamily: 'DM Sans, sans-serif' }}>{label}</span>
+              <span className="ml-auto inline-flex items-center gap-1 text-[10px] font-bold text-[#10b981]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#10b981]" /> Online
+              </span>
+            </div>
+          ))}
+        </div>
+        <div className="mt-4 flex flex-wrap gap-2">
+          {['SSL', 'Daily backups', '99.9% uptime'].map((badge) => (
+            <span key={badge} className="rounded-full bg-[#0f1f4d]/5 px-2.5 py-1 text-[10px] font-semibold text-[#0f1f4d]">{badge}</span>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  if (id === 'ownership') {
+    return (
+      <div className={`${MOCK_CARD} overflow-hidden`}>
+        <div className="bg-[#0f1f4d] px-4 py-2.5 flex items-center gap-2">
+          <span className="h-2 w-2 rounded-full bg-[#34d399]" />
+          <span className="text-[10px] font-mono text-[#cbd5e1]">your-website / index.html</span>
+        </div>
+        <div className="p-4 font-mono text-[10.5px] leading-relaxed text-[#64748b] space-y-1 bg-[#f8fafc]">
+          <div><span className="text-[#EA580C]">&lt;html&gt;</span></div>
+          <div className="pl-3"><span className="text-[#0ea5e9]">&lt;head&gt;</span> ... <span className="text-[#0ea5e9]">&lt;/head&gt;</span></div>
+          <div className="pl-3"><span className="text-[#0ea5e9]">&lt;body&gt;</span></div>
+          <div className="pl-6 text-[#94a3b8]">your code, fully owned</div>
+          <div className="pl-3"><span className="text-[#0ea5e9]">&lt;/body&gt;</span></div>
+          <div><span className="text-[#EA580C]">&lt;/html&gt;</span></div>
+        </div>
+        <div className="border-t border-[#e2edf7] px-4 py-3 flex items-center justify-between bg-white">
+          <span className="text-[11px] font-semibold text-[#0f1f4d]" style={{ fontFamily: 'DM Sans, sans-serif' }}>yourbusiness.com</span>
+          <span className="text-[10px] font-bold text-[#10b981]">✓ Transferred</span>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className={`${MOCK_CARD} p-4`}>
+      <div className="grid grid-cols-2 gap-3">
+        {[
+          { label: 'Users', value: '128 active', color: '#0ea5e9' },
+          { label: 'Payments', value: '$4,280', color: '#10b981' },
+          { label: 'Email', value: '3 inboxes', color: '#EA580C' },
+          { label: 'Database', value: '10 GB', color: '#6366f1' },
+        ].map((card) => (
+          <div key={card.label} className="rounded-xl border border-[#e2edf7] bg-[#f8fafc] p-3">
+            <div className="flex items-center gap-1.5">
+              <span className="h-2 w-2 rounded-full" style={{ background: card.color }} />
+              <span className="text-[10px] font-semibold text-[#64748b]" style={{ fontFamily: 'DM Sans, sans-serif' }}>{card.label}</span>
+            </div>
+            <div className="mt-1 text-[15px] font-extrabold text-[#0f1f4d]" style={{ fontFamily: 'Plus Jakarta Sans, sans-serif' }}>{card.value}</div>
+          </div>
+        ))}
+      </div>
+      <div className="mt-3 rounded-xl bg-[#0f1f4d] px-3.5 py-2.5 flex items-center justify-between">
+        <span className="text-[10px] text-[#cbd5e1]" style={{ fontFamily: 'DM Sans, sans-serif' }}>Admin panel</span>
+        <span className="text-[10px] font-bold text-[#34d399]">Stripe connected</span>
+      </div>
+    </div>
+  );
+};
+
 export const Home: React.FC<HomeProps> = ({ setCurrentTab }) => {
   const { t } = useLanguage();
   const [activeSlide, setActiveSlide] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [activeFeature, setActiveFeature] = useState(0);
 
   // Auto-rotate every 4.5s, paused while the showcase is hovered.
   useEffect(() => {
@@ -27,6 +195,15 @@ export const Home: React.FC<HomeProps> = ({ setCurrentTab }) => {
     }, 4500);
     return () => clearInterval(id);
   }, [paused]);
+
+  const features = [
+    { id: 'ai', tab: t.home.featAiTab, title: t.home.featAiTitle, lead: t.home.featAiLead, body: t.home.featAiBody },
+    { id: 'design', tab: t.home.featDesignTab, title: t.home.featDesignTitle, lead: t.home.featDesignLead, body: t.home.featDesignBody },
+    { id: 'speed', tab: t.home.featSpeedTab, title: t.home.featSpeedTitle, lead: t.home.featSpeedLead, body: t.home.featSpeedBody },
+    { id: 'hosting', tab: t.home.featHostingTab, title: t.home.featHostingTitle, lead: t.home.featHostingLead, body: t.home.featHostingBody },
+    { id: 'ownership', tab: t.home.featOwnershipTab, title: t.home.featOwnershipTitle, lead: t.home.featOwnershipLead, body: t.home.featOwnershipBody },
+    { id: 'pro', tab: t.home.featProTab, title: t.home.featProTitle, lead: t.home.featProLead, body: t.home.featProBody },
+  ];
 
   return (
     <div>
@@ -357,176 +534,87 @@ export const Home: React.FC<HomeProps> = ({ setCurrentTab }) => {
         </div>
       </section> */}
 
-      {/* ── Why Smart Businesses Choose Us ── */}
-      <section 
-        className="py-24"
-        style={{ 
-          background: 'linear-gradient(135deg, #0f1f4d, #1a3a6b)'
-        }}
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Section Header */}
-          <div className="text-center mb-16">
-            <span className="inline-block bg-[#f97316] text-white text-xs font-bold tracking-widest uppercase px-4 py-2 rounded-full mb-6">
-              {t.home.smartChoiceTag}
+      {/* ── Feature Showcase ── */}
+      <section className="py-20 lg:py-24" style={{ background: 'linear-gradient(180deg, #f8fafc 0%, #ffffff 100%)' }}>
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-10">
+            <span className="inline-block bg-[#0f1f4d] text-white text-xs font-bold tracking-widest uppercase px-4 py-1.5 rounded-full mb-5">
+              {t.home.featTag}
             </span>
-            <h2 className="text-4xl lg:text-[3rem] font-extrabold text-white mb-4" style={{ fontFamily: 'Plus Jakarta Sans, sans-serif' }}>
-              {t.home.smartChoiceTitle}
+            <h2 className="text-[34px] lg:text-[42px] font-extrabold text-[#0f1f4d] mb-3" style={{ fontFamily: 'Plus Jakarta Sans, sans-serif' }}>
+              {t.home.featTitle}
             </h2>
-            <p className="text-[#94a3b8] text-lg" style={{ fontFamily: 'DM Sans, sans-serif' }}>
-              {t.home.smartChoiceSub}
+            <p className="text-[#64748b] text-[16px] max-w-[640px] mx-auto" style={{ fontFamily: 'DM Sans, sans-serif' }}>
+              {t.home.featSub}
             </p>
           </div>
 
-          {/* Comparison Grid */}
-          <div className="max-w-5xl mx-auto overflow-x-auto" style={{ paddingTop: '16px' }}>
-            <div style={{ minWidth: 'min(640px, 100%)', display: 'grid', gridTemplateColumns: '1.5fr 1.2fr 1fr 1fr', rowGap: '0', columnGap: '0', position: 'relative' }}>
+          <div className="flex lg:justify-center gap-1 sm:gap-2 overflow-x-auto border-b border-[#e2edf7] mb-10" role="tablist" aria-label={t.home.featTag}>
+            {features.map((feature, index) => (
+              <button
+                key={feature.id}
+                type="button"
+                role="tab"
+                id={`feature-tab-${feature.id}`}
+                aria-selected={activeFeature === index}
+                aria-controls={`feature-panel-${feature.id}`}
+                onClick={() => setActiveFeature(index)}
+                className={`relative whitespace-nowrap px-4 sm:px-6 py-3 text-[13px] sm:text-[14px] font-semibold transition-colors ${activeFeature === index ? 'text-[#0f1f4d]' : 'text-[#64748b] hover:text-[#0f1f4d]'}`}
+                style={{ fontFamily: 'DM Sans, sans-serif' }}
+              >
+                {feature.tab}
+                <span
+                  className={`absolute left-2 right-2 -bottom-px h-[3px] rounded-full transition-opacity ${activeFeature === index ? 'opacity-100' : 'opacity-0'}`}
+                  style={{ background: 'linear-gradient(90deg, #EA580C, #0ea5e9)' }}
+                />
+              </button>
+            ))}
+          </div>
 
-              {/* ── Header Row ── */}
-              <div style={{ padding: '20px clamp(8px, 2.2vw, 24px)' }} />
-              <div style={{
-                padding: '20px 24px',
-                textAlign: 'center',
-                background: 'linear-gradient(135deg, rgba(16,185,129,0.18) 0%, rgba(14,165,233,0.12) 100%)',
-                paddingLeft: 'clamp(8px, 2.2vw, 24px)',
-                paddingRight: 'clamp(8px, 2.2vw, 24px)',
-                borderTop: '1.5px solid rgba(16,185,129,0.6)',
-                borderLeft: '1.5px solid rgba(16,185,129,0.6)',
-                borderRight: '1.5px solid rgba(16,185,129,0.6)',
-                borderTopLeftRadius: '18px',
-                borderTopRightRadius: '18px',
-                position: 'relative',
-                boxShadow: '0 -8px 30px rgba(16,185,129,0.10)'
-              }}>
-                <span style={{
-                  position: 'absolute', top: '-12px', left: '50%', transform: 'translateX(-50%)',
-                  background: '#10b981', color: 'white', fontSize: '10px', fontWeight: 800,
-                  letterSpacing: '0.08em', textTransform: 'uppercase', padding: '4px 12px',
-                  borderRadius: '100px', fontFamily: 'DM Sans, sans-serif', whiteSpace: 'nowrap',
-                  boxShadow: '0 4px 12px rgba(16,185,129,0.4)'
-                }}>★ Best Value</span>
-                <div style={{ fontFamily: 'Plus Jakarta Sans, sans-serif', fontWeight: 800, fontSize: '18px', color: 'white', marginTop: '4px' }}>Isha Systems</div>
+          <div
+            role="tabpanel"
+            id={`feature-panel-${features[activeFeature].id}`}
+            aria-labelledby={`feature-tab-${features[activeFeature].id}`}
+            className="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center"
+          >
+            <div>
+              <h3 className="text-[26px] lg:text-[32px] font-extrabold text-[#0f1f4d] leading-tight mb-3" style={{ fontFamily: 'Plus Jakarta Sans, sans-serif' }}>
+                {features[activeFeature].title}
+              </h3>
+              <p className="text-[#0f1f4d] text-[16px] font-bold mb-3" style={{ fontFamily: 'DM Sans, sans-serif' }}>
+                {features[activeFeature].lead}
+              </p>
+              <p className="text-[#64748b] text-[15px] leading-relaxed" style={{ fontFamily: 'DM Sans, sans-serif' }}>
+                {features[activeFeature].body}
+              </p>
+              <div className="flex items-center gap-2 mt-6">
+                <button
+                  type="button"
+                  onClick={() => setActiveFeature((index) => (index - 1 + features.length) % features.length)}
+                  aria-label={t.home.featPrev}
+                  className="h-10 w-10 rounded-full border border-[#e2edf7] bg-white text-[#0f1f4d] hover:border-[#EA580C] hover:text-[#EA580C] flex items-center justify-center transition-colors"
+                >
+                  <ChevronLeft className="h-5 w-5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveFeature((index) => (index + 1) % features.length)}
+                  aria-label={t.home.featNext}
+                  className="h-10 w-10 rounded-full border border-[#e2edf7] bg-white text-[#0f1f4d] hover:border-[#EA580C] hover:text-[#EA580C] flex items-center justify-center transition-colors"
+                >
+                  <ChevronRight className="h-5 w-5" />
+                </button>
+                <span className="text-[#94a3b8] text-[12px] ml-1" style={{ fontFamily: 'DM Sans, sans-serif' }}>
+                  {activeFeature + 1} / {features.length}
+                </span>
               </div>
-              <div style={{ padding: '20px clamp(8px, 2.2vw, 24px)', textAlign: 'center' }}>
-                <div style={{ fontFamily: 'Plus Jakarta Sans, sans-serif', fontWeight: 700, fontSize: 'clamp(15px, 4vw, 18px)', color: '#c8d4e6' }}>{t.home.colDiy}</div>
-              </div>
-              <div style={{ padding: '20px clamp(8px, 2.2vw, 24px)', textAlign: 'center' }}>
-                <div style={{ fontFamily: 'Plus Jakarta Sans, sans-serif', fontWeight: 700, fontSize: 'clamp(15px, 4vw, 18px)', color: '#c8d4e6' }}>{t.home.colAgency}</div>
-              </div>
-
-              {/* ── Data Rows ── */}
-              {[
-                { feature: t.home.domainTitle, square: '$20/yr', wix: '$15/yr' },
-                { feature: t.home.seoTitle, square: '$500+/yr', wix: '$500+/yr' },
-                { feature: t.home.sslTitle, square: '$100/yr', wix: '$100/yr' },
-                { feature: t.home.hostingTitle, square: '$200+/yr', wix: '$200+/yr' },
-              ].map((row) => {
-                return (
-                  <React.Fragment key={row.feature}>
-                    {/* Feature name */}
-                    <div style={{
-                      padding: '22px clamp(8px, 2.2vw, 24px)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      borderTop: '1px solid rgba(255,255,255,0.08)',
-                      fontFamily: 'Plus Jakarta Sans, sans-serif',
-                      fontWeight: 700,
-                      fontSize: 'clamp(15px, 4vw, 18px)',
-                      color: '#ffffff'
-                    }}>{row.feature}</div>
-
-                    {/* Isha Systems (highlighted) */}
-                    <div style={{
-                      padding: '22px clamp(8px, 2.2vw, 24px)',
-                      textAlign: 'center',
-                      background: 'linear-gradient(135deg, rgba(16,185,129,0.12) 0%, rgba(14,165,233,0.07) 100%)',
-                      borderLeft: '1.5px solid rgba(16,185,129,0.6)',
-                      borderRight: '1.5px solid rgba(16,185,129,0.6)',
-                      borderTop: '1px solid rgba(16,185,129,0.25)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      gap: '8px'
-                    }}>
-                      <CheckCircle2 className="h-5 w-5" style={{ color: '#34d399' }} strokeWidth={2.5} />
-                      <span style={{ fontFamily: 'Plus Jakarta Sans, sans-serif', fontWeight: 900, fontSize: '17px', color: '#34d399', letterSpacing: '0.02em' }}>{t.home.free}</span>
-                    </div>
-
-                    {/* Squarespace */}
-                    <div style={{
-                      padding: '22px clamp(8px, 2.2vw, 24px)',
-                      textAlign: 'center',
-                      borderTop: '1px solid rgba(255,255,255,0.08)',
-                      fontFamily: 'DM Sans, sans-serif',
-                      fontSize: 'clamp(14px, 3.8vw, 17px)',
-                      fontWeight: 600,
-                      color: '#d0dae8'
-                    }}>{row.square}</div>
-
-                    {/* Wix / Agencies */}
-                    <div style={{
-                      padding: '22px clamp(8px, 2.2vw, 24px)',
-                      textAlign: 'center',
-                      borderTop: '1px solid rgba(255,255,255,0.08)',
-                      fontFamily: 'DM Sans, sans-serif',
-                      fontSize: 'clamp(14px, 3.8vw, 17px)',
-                      fontWeight: 600,
-                      color: '#d0dae8'
-                    }}>{row.wix}</div>
-                  </React.Fragment>
-                );
-              })}
-
-              {/* ── Total Year-1 Cost Row ── */}
-              <div style={{
-                padding: '22px clamp(8px, 2.2vw, 24px)',
-                display: 'flex',
-                alignItems: 'center',
-                borderTop: '2px solid rgba(255,255,255,0.2)',
-                fontFamily: 'Plus Jakarta Sans, sans-serif',
-                fontWeight: 800,
-                fontSize: 'clamp(15px, 4vw, 18px)',
-                color: '#ffffff'
-              }}>{t.home.totalLabel}</div>
-              <div style={{
-                padding: '22px clamp(8px, 2.2vw, 24px)',
-                textAlign: 'center',
-                background: 'linear-gradient(135deg, rgba(16,185,129,0.22) 0%, rgba(14,165,233,0.14) 100%)',
-                borderLeft: '1.5px solid rgba(16,185,129,0.6)',
-                borderRight: '1.5px solid rgba(16,185,129,0.6)',
-                borderBottom: '1.5px solid rgba(16,185,129,0.6)',
-                borderTop: '2px solid rgba(16,185,129,0.5)',
-                borderBottomLeftRadius: '18px',
-                borderBottomRightRadius: '18px',
-                fontFamily: 'Plus Jakarta Sans, sans-serif',
-                fontWeight: 900,
-                fontSize: 'clamp(16px, 4vw, 19px)',
-                color: '#34d399'
-              }}>{t.home.totalIsha}</div>
-              <div style={{
-                padding: '22px clamp(8px, 2.2vw, 24px)',
-                textAlign: 'center',
-                borderTop: '2px solid rgba(255,255,255,0.2)',
-                fontFamily: 'DM Sans, sans-serif',
-                fontSize: 'clamp(14px, 3.8vw, 17px)',
-                fontWeight: 700,
-                color: '#e2e8f0'
-              }}>{t.home.totalDiy}</div>
-              <div style={{
-                padding: '22px clamp(8px, 2.2vw, 24px)',
-                textAlign: 'center',
-                borderTop: '2px solid rgba(255,255,255,0.2)',
-                fontFamily: 'DM Sans, sans-serif',
-                fontSize: 'clamp(14px, 3.8vw, 17px)',
-                fontWeight: 700,
-                color: '#e2e8f0'
-              }}>{t.home.totalAgency}</div>
             </div>
 
-            {/* Footnote */}
-            <p className="text-xs text-slate-400 mt-4 text-center" style={{ fontFamily: 'DM Sans, sans-serif' }}>
-              {t.home.compareFootnote}
-            </p>
+            <FeatureVisual
+              id={features[activeFeature].id}
+              aiQuestion={t.home.featAiMockQ}
+              aiAnswer={t.home.featAiMockA}
+            />
           </div>
         </div>
       </section>

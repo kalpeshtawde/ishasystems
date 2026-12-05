@@ -39,7 +39,6 @@ What's included:
 - Contact Form & Lead Notifications
 - Social Media Links Integration
 - Multi-Language Support
-- Back-Office Content Editor — Update text, photos & pricing yourself
 - 5 Rounds of Free Revisions
 - Daily Backups & 99.9% Uptime Target
 - Delivered in 7 Days
@@ -56,6 +55,7 @@ What's included:
 
 - Everything in Starter Website, plus:
 - Full Back-Office & Admin Panel — Manage users, orders, content & records
+- AI Chat Assistant — Answers visitor questions 24/7 from your services, pricing & policies
 - User Signup & Authentication — Google OAuth + email/password
 - Stripe Payment Integration — One-time payments, checkout & billing
 - Custom Business Email — you@yourbusiness.com — up to 3 accounts
@@ -88,7 +88,7 @@ Q: Can I cancel anytime?
 A: Yes. No long-term contract. If you cancel before 12 months, your site goes offline and no further charges apply. We hold your code for 6 months in case you come back — or you can buy it out anytime at the $19.99/mo minimum rate. Example: cancel at month 6 and pay the remaining 6 × $19.99 = $119.94 to get your code. Complete 12 months and the code is yours free. ISHA builds the website at $0 upfront, so the monthly subscription pays for that build over time — that is why the code transfers after 12 consecutive months, or when you pay the remaining months at $19.99/month.
 
 Q: Are website updates included?
-A: Every site includes back-office access so you can edit your own text, photos, and pricing anytime at no charge. If you would like our team to make content or design changes for you, that work is quoted separately and always approved by you in writing first.
+A: Business & App Pro includes back-office access so you can edit your own text, photos, and pricing anytime at no charge. On the Starter plan, content and design changes are handled by our team and quoted separately — always approved by you in writing first.
 
 Q: Who owns my domain name?
 A: If you bring your own domain, it stays yours — we never claim rights over it. If we register the domain for you, it is held in our account and can be transferred to your registrar anytime — $30 before 12 months, free after 12 months. Any fee your registrar charges for the transfer is separate.
@@ -120,7 +120,7 @@ ISHA Systems LLC provides the following services as part of our standard package
 - Professional business email setup (included with the Business & App Pro plan)
 - Web hosting on our proprietary server infrastructure
 - SSL certificate setup and security configuration
-- Back-office access for self-service content updates
+- Back-office access for self-service content updates (included with the Business & App Pro plan)
 - Ongoing website maintenance for a monthly fee
 
 Additional pages, features, or custom functionality beyond the standard package are available at an additional cost, agreed upon in writing prior to commencement of work.
@@ -137,7 +137,7 @@ Following launch, a monthly subscription fee of $19.99 USD is charged to keep yo
 
 ## 3.3 Additional Work
 
-Your plan includes back-office access to update your own website content at no additional charge. Any work you ask our team to perform beyond the scope of the standard package — including new pages, design changes, content updates, or custom features — will be quoted separately and billed at our then-current rates. No additional work will be performed without your written approval.
+Business & App Pro includes back-office access to update your own website content at no additional charge. On the Starter plan, any content, design, or feature work you ask our team to perform — including new pages, content updates, or custom features — will be quoted separately and billed at our then-current rates. No additional work will be performed without your written approval.
 
 ## 3.4 Late Payments
 

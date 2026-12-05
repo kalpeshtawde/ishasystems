@@ -39,7 +39,6 @@ What's included:
 - Formulario de Contacto y Notificaciones
 - Integración de Redes Sociales
 - Soporte Multi-Idioma
-- Editor de Contenido Back-Office — Actualiza textos, fotos y precios tú mismo
 - 5 Rondas de Revisiones Gratis
 - Copias de Seguridad Diarias y 99.9% de Disponibilidad
 - Entregado en 7 Días
@@ -56,6 +55,7 @@ What's included:
 
 - Todo lo del Sitio Web Inicial, más:
 - Panel de Administración Back-Office — Gestiona usuarios, pedidos, contenido y registros
+- Asistente de Chat con IA — Responde preguntas de visitantes 24/7 usando tus servicios, precios y políticas
 - Registro y Autenticación de Usuarios — Google OAuth + correo/contraseña
 - Integración de Pagos con Stripe — Pagos únicos, checkout y facturación
 - Correo Empresarial Personalizado — tu@tunegocio.com — hasta 3 cuentas
@@ -88,7 +88,7 @@ Q: ¿Puedo cancelar cuando quiera?
 A: Sí. Sin contrato a largo plazo. Si cancelas antes de 12 meses, tu sitio se desconecta y no se aplican más cargos. Conservamos tu código durante 6 meses por si regresas — o puedes comprarlo en cualquier momento a la tarifa mínima de $19.99/mes. Ejemplo: si cancelas en el mes 6, pagas los 6 × $19.99 = $119.94 restantes para obtener tu código. Completa 12 meses y el código es tuyo gratis. ISHA construye el sitio web con $0 por adelantado, así que la suscripción mensual paga ese desarrollo con el tiempo; por eso el código se transfiere después de 12 meses consecutivos, o cuando pagas los meses restantes a $19.99/mes.
 
 Q: ¿Están incluidas las actualizaciones del sitio web?
-A: Cada sitio incluye acceso al back office para que edites tus propios textos, fotos y precios en cualquier momento sin costo. Si deseas que nuestro equipo haga cambios de contenido o diseño por ti, ese trabajo se cotiza por separado y siempre requiere tu aprobación por escrito.
+A: Business & App Pro incluye acceso al back-office para que edites tus propios textos, fotos y precios en cualquier momento sin costo. En el plan Starter, los cambios de contenido y diseño los realiza nuestro equipo y se cotizan por separado — siempre con tu aprobación por escrito.
 
 Q: ¿Quién es dueño de mi nombre de dominio?
 A: Si traes tu propio dominio, sigue siendo tuyo — nunca reclamamos derechos sobre él. Si nosotros registramos el dominio por ti, se mantiene en nuestra cuenta y puede transferirse a tu registrador en cualquier momento — $30 antes de 12 meses, gratis después de 12 meses. Cualquier cargo que tu registrador aplique por la transferencia es independiente.
@@ -120,7 +120,7 @@ ISHA Systems LLC proporciona los siguientes servicios como parte de nuestro paqu
 - Configuración de correo electrónico profesional (incluido con el plan Business & App Pro)
 - Hospedaje web en nuestra infraestructura de servidores propietaria
 - Configuración de certificado SSL y seguridad
-- Acceso al back office para actualizaciones de contenido de autoservicio
+- Acceso al back-office para actualizaciones de contenido de autoservicio (incluido con el plan Business & App Pro)
 - Mantenimiento continuo del sitio web por una tarifa mensual
 
 Páginas adicionales, funciones o funcionalidad personalizada más allá del paquete estándar están disponibles por un costo adicional, acordado por escrito antes del inicio del trabajo.
@@ -137,7 +137,7 @@ Después del lanzamiento, se cobra una tarifa de suscripción mensual de $19.99 
 
 ## 3.3 Trabajo Adicional
 
-Tu plan incluye acceso al back office para actualizar el contenido de tu propio sitio web sin costo adicional. Cualquier trabajo que solicites a nuestro equipo más allá del alcance del paquete estándar — incluyendo nuevas páginas, cambios de diseño, actualizaciones de contenido o funciones personalizadas — se cotizará por separado y se facturará a nuestras tarifas vigentes. No se realizará trabajo adicional sin tu aprobación por escrito.
+Business & App Pro incluye acceso al back-office para actualizar el contenido de tu propio sitio web sin costo adicional. En el plan Starter, cualquier trabajo de contenido, diseño o funciones que solicites a nuestro equipo — incluyendo nuevas páginas, actualizaciones de contenido o funciones personalizadas — se cotizará por separado y se facturará a nuestras tarifas vigentes. No se realizará trabajo adicional sin tu aprobación por escrito.
 
 ## 3.4 Pagos Atrasados
 
