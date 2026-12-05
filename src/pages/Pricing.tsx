@@ -79,13 +79,20 @@ export const Pricing: React.FC = () => {
               <div className="text-xs font-bold tracking-widest text-[#94a3b8] mb-4">{t.pricing.includedTitle}</div>
               
               {t.pricing.starterFeatures.map((item, index) => (
-                <div key={index} className="flex items-start gap-3 mb-3">
-                  <div className="w-5 h-5 rounded-full bg-[#0ea5e9] flex items-center justify-center flex-shrink-0">
+                <div key={index} className="flex items-start gap-3 mb-3.5">
+                  <div className="w-5 h-5 rounded-full bg-[#0ea5e9] flex items-center justify-center flex-shrink-0 mt-0.5">
                     <Check className="text-white h-3 w-3" />
                   </div>
-                  <span className="text-[#0f1f4d] text-[15px]" style={{ fontFamily: 'DM Sans, sans-serif' }}>
-                    {item}
-                  </span>
+                  <div>
+                    <div className="text-[#0f1f4d] text-[15px] font-medium leading-snug" style={{ fontFamily: 'DM Sans, sans-serif' }}>
+                      {item.label}
+                    </div>
+                    {item.detail && (
+                      <div className="text-[#64748b] text-[13px] leading-snug mt-0.5" style={{ fontFamily: 'DM Sans, sans-serif' }}>
+                        {item.detail}
+                      </div>
+                    )}
+                  </div>
                 </div>
               ))}
 
@@ -143,13 +150,20 @@ export const Pricing: React.FC = () => {
               <div className="text-xs font-bold tracking-widest text-[#94a3b8] mb-4">{t.pricing.includedTitle}</div>
               
               {t.pricing.features.map((item, index) => (
-                <div key={index} className="flex items-start gap-3 mb-3">
-                  <div className="w-5 h-5 rounded-full bg-[#10b981] flex items-center justify-center flex-shrink-0">
+                <div key={index} className="flex items-start gap-3 mb-3.5">
+                  <div className="w-5 h-5 rounded-full bg-[#10b981] flex items-center justify-center flex-shrink-0 mt-0.5">
                     <Check className="text-white h-3 w-3" />
                   </div>
-                  <span className="text-[#0f1f4d] text-[15px]" style={{ fontFamily: 'DM Sans, sans-serif' }}>
-                    {item}
-                  </span>
+                  <div>
+                    <div className="text-[#0f1f4d] text-[15px] font-medium leading-snug" style={{ fontFamily: 'DM Sans, sans-serif' }}>
+                      {item.label}
+                    </div>
+                    {item.detail && (
+                      <div className="text-[#64748b] text-[13px] leading-snug mt-0.5" style={{ fontFamily: 'DM Sans, sans-serif' }}>
+                        {item.detail}
+                      </div>
+                    )}
+                  </div>
                 </div>
               ))}
 
