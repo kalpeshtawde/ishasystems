@@ -382,6 +382,26 @@ export const translations = {
       seoText:
         'ISHA Systems LLC offers affordable website design for small businesses across the United States. Our $19.99/month website subscription includes a 10-page static website, free domain name registration, and free web hosting with SSL — all managed on our own servers. No setup fee. After 12 consecutive months, your website source code is released to you. Cancel anytime.',
     },
+    chat: {
+      launcher: 'Chat with us',
+      title: 'ISHA Assistant',
+      subtitle: 'Knows our pricing, terms & privacy pages',
+      pillLong: 'Ask about pricing, terms & privacy',
+      pillShort: 'Ask AI',
+      welcome:
+        "Hi! I'm the ISHA Systems assistant. Ask me anything about our plans, pricing, terms, or privacy policy.",
+      placeholder: 'Ask about pricing, terms or privacy…',
+      send: 'Send',
+      close: 'Close chat',
+      clear: 'Start a new chat',
+      error: 'Sorry, something went wrong. Please try again or email support@ishasystems.com.',
+      disclaimer: 'AI assistant — answers are based on our pricing, terms and privacy pages.',
+      suggestions: [
+        'What is included in the $19.99 plan?',
+        'What happens after 12 months?',
+        'Can I cancel anytime?',
+      ],
+    },
     privacyPage: {
       title: 'Privacy Policy',
       subtitle: 'How we collect, use, and protect your information',
@@ -854,6 +874,26 @@ export const translations = {
       terms: 'Términos de Servicio',
       seoText:
         'ISHA Systems LLC ofrece diseño web asequible para pequeños negocios en todo Estados Unidos. Nuestra suscripción de sitio web de $19.99/mes incluye un sitio estático de 10 páginas, registro de nombre de dominio gratis y alojamiento web gratis con SSL — todo gestionado en nuestros propios servidores. Sin costo inicial. Después de 12 meses consecutivos, el código fuente de tu sitio web se te libera. Cancela cuando quieras.',
+    },
+    chat: {
+      launcher: 'Chatea con nosotros',
+      title: 'Asistente ISHA',
+      subtitle: 'Conoce nuestras páginas de precios, términos y privacidad',
+      pillLong: 'Pregunta sobre precios, términos y privacidad',
+      pillShort: 'Preguntar',
+      welcome:
+        '¡Hola! Soy el asistente de ISHA Systems. Pregúntame lo que quieras sobre nuestros planes, precios, términos o política de privacidad.',
+      placeholder: 'Pregunta sobre precios, términos o privacidad…',
+      send: 'Enviar',
+      close: 'Cerrar chat',
+      clear: 'Iniciar un chat nuevo',
+      error: 'Lo sentimos, algo salió mal. Inténtalo de nuevo o escribe a support@ishasystems.com.',
+      disclaimer: 'Asistente de IA — las respuestas se basan en nuestras páginas de precios, términos y privacidad.',
+      suggestions: [
+        '¿Qué incluye el plan de $19.99?',
+        '¿Qué pasa después de 12 meses?',
+        '¿Puedo cancelar cuando quiera?',
+      ],
     },
     privacyPage: {
       title: 'Política de Privacidad',

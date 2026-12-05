@@ -10,62 +10,7 @@ import { TermsOfService } from './pages/TermsOfService';
 import { Unsubscribe } from './pages/Unsubscribe';
 import { useLanguage } from './i18n';
 import { applySeo } from './seo';
-
-/**
- * Tawk.to live chat — homepage only.
- *
- * The embed is loaded from the app (not index.html) so the widget appears
- * only on the main site's homepage and is hidden on every other page.
- */
-const TAWK_EMBED_SRC = 'https://embed.tawk.to/6a22b66a8705f01c35096c0e/1jqbph3uh';
-
-interface TawkApi {
-  show?: () => void;
-  hide?: () => void;
-  onLoad?: () => void;
-  customStyle?: unknown;
-}
-
-let tawkShouldShow = false;
-
-function setTawkVisibility(visible: boolean) {
-  const w = window as unknown as { Tawk_API?: TawkApi };
-  tawkShouldShow = visible;
-
-  // Widget already loaded — just show or hide it.
-  if (w.Tawk_API) {
-    if (visible) w.Tawk_API.show?.();
-    else w.Tawk_API.hide?.();
-    return;
-  }
-
-  // Never load the embed unless we actually need it.
-  if (!visible || document.getElementById('tawk-script')) return;
-
-  // Configure before the embed script creates the widget.
-  w.Tawk_API = w.Tawk_API ?? {};
-  w.Tawk_API.customStyle = {
-    visibility: {
-      desktop: { position: 'br', xOffset: 20, yOffset: 20 },
-      mobile: { position: 'br', xOffset: 15, yOffset: 15 },
-    },
-  };
-  // If the user leaves the homepage while the script is still loading, hide
-  // the widget the moment it initializes instead of letting it pop in.
-  w.Tawk_API.onLoad = () => {
-    const api = (window as unknown as { Tawk_API?: TawkApi }).Tawk_API;
-    if (tawkShouldShow) api?.show?.();
-    else api?.hide?.();
-  };
-
-  const script = document.createElement('script');
-  script.id = 'tawk-script';
-  script.async = true;
-  script.src = TAWK_EMBED_SRC;
-  script.charset = 'UTF-8';
-  script.setAttribute('crossorigin', '*');
-  document.body.appendChild(script);
-}
+import { ChatWidget } from './components/ChatWidget';
 
 function App() {
   // Active UI language (en / es) drives localized <head> metadata.
@@ -82,11 +27,6 @@ function App() {
   useEffect(() => {
     applySeo(currentTab, lang);
   }, [currentTab, lang]);
-
-  // Tawk.to live chat: homepage only — hidden on other pages.
-  useEffect(() => {
-    setTawkVisibility(currentTab === 'home');
-  }, [currentTab]);
 
   // Update URL hash when tab changes
   const handleTabChange = (tab: string) => {
@@ -134,6 +74,7 @@ function App() {
         </main>
       </div>
       <Footer />
+      <ChatWidget />
     </div>
   );
 }

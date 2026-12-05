@@ -5,9 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "prebuild": "node scripts/generate-sitemap.mjs",
+    "prebuild": "node scripts/generate-sitemap.mjs && node scripts/build-knowledge.mjs",
     "build": "tsc -b && vite build",
     "sitemap": "node scripts/generate-sitemap.mjs",
+    "knowledge": "node scripts/build-knowledge.mjs",
     "lint": "eslint .",
     "preview": "vite preview"
   },

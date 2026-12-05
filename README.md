@@ -74,6 +74,38 @@ export default defineConfig([
 
 ---
 
+## Local development
+
+Two processes: the Vite dev server (UI) and the Flask backend (contact form + chat API).
+
+### Backend
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r backend/requirements.txt
+
+# macOS AirPlay Receiver (ControlCenter) occupies port 5000, so use 5001 locally.
+PORT=5001 python backend/app.py
+```
+
+The backend loads `.env` from the repo root, so `OPENAI_API_KEY`, SMTP, and unsubscribe settings are picked up automatically.
+
+> `.env` is configured for Docker (`SMTP_HOST=mailrelay`), so contact-form email will fail locally. Chat works regardless. To test email locally, override in your shell: `SMTP_HOST=smtp.zoho.com SMTP_PORT=587 SMTP_NO_TLS=0 SMTP_NO_AUTH=0 SMTP_USER=... SMTP_PASS=... python backend/app.py`.
+
+### Frontend
+
+```bash
+npm install
+VITE_API_PROXY=http://localhost:5001 npm run dev
+```
+
+Open <http://localhost:5177>. The chat widget is the orange bubble in the bottom-right; it proxies `/api/chat` to the backend.
+
+If port 5000 is free on your machine, you can omit both overrides and use the defaults (`PORT=5000`, proxy to `http://localhost:5000`). Restart the dev server after changing `VITE_API_PROXY` — Vite reads it once at startup.
+
+---
+
 ## Contact form email delivery
 
 The contact form (`POST /api/contact` in `backend/app.py`) sends mail **synchronously** with a 15s SMTP timeout and returns `200` only when the mail server accepts the message. Failures return `500` and are logged as `[contact] Error sending email: <type>: <detail>`.
@@ -124,3 +156,55 @@ docker logs --tail 20 ishasystems-mailrelay                 # "status=sent (250 
 - **Postal** (the server's other mail server) re-adds recipients to its suppression list after hard failures. Clear it in the `postal-server-1` database:
   `DELETE FROM suppressions WHERE address='…';`
 - **Zoho port 587** may not offer STARTTLS to some clients; use **465 with wrappermode** (SMTPS).
+
+---
+
+## AI chat assistant
+
+The floating chat widget (`src/components/ChatWidget.tsx`) replaces the old tawk.to embed. Visitors ask about pricing, plans, terms, or privacy; the backend (`POST /api/chat`) answers with OpenAI, grounded in the website's own copy.
+
+```
+Browser widget → backend /api/chat → OpenAI chat completions (system prompt + knowledge base)
+```
+
+The OpenAI key stays on the server. The widget only talks to `/api/chat`.
+
+### Setup
+
+1. Add your key to `.env` (already present as an empty placeholder):
+   ```
+   OPENAI_API_KEY=sk-...
+   OPENAI_MODEL=gpt-4o-mini        # optional override
+   ```
+2. Rebuild/restart the backend:
+   ```bash
+   docker compose -f docker-compose.prod.yml up -d --build ishasystems-backend
+   ```
+   `docker-compose.prod.yml` already passes `.env` to the backend via `env_file`.
+3. Verify:
+   ```bash
+   curl -s http://localhost:8085/api/chat \
+     -H 'Content-Type: application/json' \
+     -d '{"messages":[{"role":"user","content":"What does the $19.99 plan include?"}]}'
+   ```
+
+If `OPENAI_API_KEY` is missing the endpoint returns `503` and the widget shows a fallback message pointing to `support@ishasystems.com`.
+
+### Knowledge base
+
+`backend/knowledge/en.md` and `backend/knowledge/es.md` are generated from the Pricing, Terms of Service, and Privacy Policy copy in `src/i18n.ts` — the same text the pages render. Do not edit them by hand.
+
+- Regenerate after changing pricing/terms/privacy copy: `npm run knowledge`
+- They are also regenerated automatically on `npm run build` (via `prebuild`)
+
+### Tuning
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `OPENAI_MODEL` | `gpt-4o-mini` | Model used for replies |
+| `OPENAI_BASE_URL` | `https://api.openai.com/v1` | Override for proxies/Azure-compatible gateways |
+| `CHAT_RATE_LIMIT` | `20` | Requests allowed per IP per window |
+| `CHAT_RATE_WINDOW_SECONDS` | `600` | Rate-limit window length |
+
+Guardrails live in `CHAT_SYSTEM_PROMPT` in `backend/app.py`: the assistant only answers from the knowledge base, quotes fees verbatim, refuses legal advice, never asks for sensitive data, and ignores prompt-injection attempts.
+
