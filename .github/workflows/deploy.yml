@@ -44,5 +44,4 @@ jobs:
             set -euo pipefail
             cd "${{ secrets.DEPLOY_PATH }}"
             git pull origin master
-            docker-compose -p ishasystems -f docker-compose.prod.yml down
-            docker-compose -p ishasystems -f docker-compose.prod.yml up -d --build
+            docker-compose -p ishasystems -f docker-compose.prod.yml up -d --build --remove-orphans

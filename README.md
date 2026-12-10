@@ -324,7 +324,7 @@ docker exec ishasystems-espocrm bin/command set-password admin
 
    `host.docker.internal` is aliased to the Docker gateway in the compose file, so it works on Linux too. An external/managed database works the same way — just set its hostname.
 
-4. `./deploy.sh` (or push to `master` — CI runs the same commands). Only `docker-compose.prod.yml` is used, so no containerized database is started.
+4. `./deploy.sh` (or push to `master` — CI runs the same command). Only `docker-compose.prod.yml` is used, so no containerized database is started. The command is `up -d --build --remove-orphans`, deliberately without a preceding `down`: images build while the current containers keep serving, so downtime is a container recreate instead of a full build, and a failed build leaves the running stack untouched.
 
 ### Operations
 

@@ -11,10 +11,11 @@ echo "🚀 Deploying Isha Systems..."
 echo "📥 Pulling latest code from GitHub..."
 git pull origin master
 
-# Build and start Docker containers
+# Build first, then recreate. Images are built while the current containers keep
+# serving, so a slow build no longer takes the site down and a failed build
+# leaves the running stack untouched.
 echo "🐳 Building and starting Docker containers..."
-docker-compose -f docker-compose.prod.yml down
-docker-compose -f docker-compose.prod.yml up -d --build
+docker-compose -f docker-compose.prod.yml up -d --build --remove-orphans
 
 # Check if containers are running
 echo "✅ Checking container status..."
