@@ -1,0 +1,34 @@
+# Local development only: containerized PostgreSQL for EspoCRM.
+#
+# Merge it with the prod stack:
+#   docker compose -f docker-compose.prod.yml -f docker-compose.crm-local.yml up -d
+#
+# The server and CI use a host-installed PostgreSQL and load only
+# docker-compose.prod.yml, so this container never runs there.
+
+services:
+  espocrm-db:
+    image: postgres:17-alpine
+    container_name: ishasystems-espocrm-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${ESPOCRM_DATABASE_NAME:-espocrm}
+      POSTGRES_USER: ${ESPOCRM_DATABASE_USER:-espocrm}
+      POSTGRES_PASSWORD: ${ESPOCRM_DATABASE_PASSWORD:-change-me}
+    volumes:
+      - espocrm-db:/var/lib/postgresql/data
+    networks:
+      - ishasystems-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      start_period: 10s
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  espocrm-db:
+
+networks:
+  ishasystems-network:
+    driver: bridge

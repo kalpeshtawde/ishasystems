@@ -208,3 +208,134 @@ If `OPENAI_API_KEY` is missing the endpoint returns `503` and the widget shows a
 
 Guardrails live in `CHAT_SYSTEM_PROMPT` in `backend/app.py`: the assistant only answers from the knowledge base, quotes fees verbatim, refuses legal advice, never asks for sensitive data, and ignores prompt-injection attempts.
 
+
+---
+
+## CRM (EspoCRM)
+
+EspoCRM is served at <https://ishasystems.com/crm> from the official `espocrm:10.1-apache` image, backed by PostgreSQL.
+
+```
+Browser → host nginx (TLS) → ishasystems-web:80 → /crm/* stripped → ishasystems-espocrm:80 (Apache/PHP)
+                                                        ↓
+                                              Postgres (container locally, host install in prod)
+```
+
+- `docker-compose.prod.yml` runs two CRM services: `espocrm` (web) and `espocrm-daemon` (background jobs). The local Postgres lives in `docker-compose.crm-local.yml`, which the server and CI never load.
+- `nginx.conf` owns the `/crm` routing. `location ^~ /crm/` rewrites the prefix away and proxies to `ishasystems-espocrm:80`; the `^~` matters, otherwise the static-asset regex location would swallow `/crm/client/*.js`. `ESPOCRM_SITE_URL` keeps `/crm` in every URL the app generates.
+- The host nginx needs no change: it already proxies everything to `:8085`, and `X-Forwarded-Proto` is passed through to EspoCRM.
+
+  Do make sure the host server block sets that header, because EspoCRM marks its session cookie `Secure` only when it sees `https` (`Authentication::isSecureRequest`):
+
+  ```nginx
+  proxy_set_header X-Forwarded-Proto $scheme;
+  ```
+
+  The web container forwards whatever it receives and falls back to its own scheme (http) when the header is missing.
+
+### Local development
+
+```bash
+docker compose -f docker-compose.prod.yml -f docker-compose.crm-local.yml up -d
+```
+
+Open <http://localhost:8085/crm/>. The second file adds the containerized Postgres; without it the `espocrm` container waits for the host database instead.
+
+Admin credentials come from `ESPOCRM_ADMIN_USERNAME` / `ESPOCRM_ADMIN_PASSWORD` and are used **only on first start** (when the data volume is empty). Changing them in `.env` later does not change the password:
+
+```bash
+docker exec ishasystems-espocrm bin/command set-password admin
+```
+
+### Production: host-installed PostgreSQL
+
+0. Prerequisites on the server: PostgreSQL **15+**, Docker Engine **20.10+** (for `host.docker.internal: host-gateway`) and a Compose that understands `volumes_from` / `extra_hosts` (Compose v1.28+ or the `docker compose` plugin). The CRM reads its settings from `.env`, which is not in git — edit it on the server (step 3) before the first deploy.
+
+   The passwords default to `change-me` on purpose: an unconfigured CRM then fails its own health check and restart-loops while the website and API keep serving, instead of aborting the whole `docker-compose up`.
+
+1. Create the database and user (Postgres 15+). Making `espocrm` the database owner avoids the Postgres 15+ `public` schema permission trap:
+
+   ```sql
+   CREATE ROLE espocrm LOGIN PASSWORD '<strong-password>';
+   CREATE DATABASE espocrm OWNER espocrm;
+   ```
+
+   If the database is owned by another role, grant schema rights explicitly:
+
+   ```sql
+   \c espocrm
+   GRANT ALL ON SCHEMA public TO espocrm;
+   ```
+
+2. Make sure Postgres accepts connections from **this stack's** subnet. If other containers on the host already write to Postgres, `listen_addresses` and `pg_hba.conf` are already set up — the only question is whether the existing rule also covers this network, and that is not always `172.16.0.0/12` (on the current server it is `192.168.128.0/20`). Look before changing anything:
+
+   ```bash
+   docker network inspect ishasystems_ishasystems-network \
+     -f '{{range .IPAM.Config}}{{.Subnet}}{{end}}'
+   sudo ss -lntp | grep 5432                       # 127.0.0.1-only means it must be widened
+   sudo grep -vE '^\s*#|^\s*$' /etc/postgresql/15/main/pg_hba.conf
+   sudo ufw status numbered
+   ```
+
+   Then:
+
+   - **An existing line already covers the stack's subnet** — `host all all 192.168.0.0/16 scram-sha-256`, `host all all 0.0.0.0/0 md5`, or any range that includes it → nothing to do, skip to step 3. An `md5` entry still works with a SCRAM-hashed password: PostgreSQL automatically switches to SCRAM in that case ([docs](https://www.postgresql.org/docs/15/auth-password.html)). Remember `pg_hba.conf` is first-match-wins, so a line appended below a broad `0.0.0.0/0` entry never gets reached.
+   - **Postgres listens on loopback only** → set `listen_addresses = '*'` in `postgresql.conf`.
+   - **No rule covers the subnet** → add one, scoped to the CRM's database and role rather than `all all`:
+
+     ```
+     host    espocrm    espocrm    <docker-subnet>    scram-sha-256
+     ```
+
+     Use `scram-sha-256`, not `md5`: PG15 stores SCRAM verifiers that `md5` cannot check.
+
+   After any change: `sudo systemctl restart postgresql`. Container → host traffic hits the host's INPUT chain, so if ufw is the thing blocking it, allow the same subnet — but only if the existing containers don't already reach 5432 without a rule:
+
+   ```bash
+   sudo ufw allow from <docker-subnet> to any port 5432 proto tcp
+   ```
+
+   (After any `ufw reload`, restart Docker — see the email section gotcha.)
+
+   Validate before the first deploy without pulling any image: the host's own `psql` proves role, password and `pg_hba`, and an already-running container proves the container → host route. `<host-gateway>` is the default bridge gateway (`docker network inspect bridge -f '{{range .IPAM.Config}}{{.Gateway}}{{end}}'`, `172.17.0.1` on the current server).
+
+   ```bash
+   PGPASSWORD='<db-password>' psql -h <host-gateway> -U espocrm -d espocrm -c 'select current_user'
+   docker exec ishasystems-web nc -zv <host-gateway> 5432     # → open
+   ```
+
+   After the first deploy, the CRM's own check is authoritative:
+
+   ```bash
+   docker exec ishasystems-espocrm bin/command db:check   # → OK
+   ```
+
+3. In `.env` on the server:
+
+   ```dotenv
+   ESPOCRM_SITE_URL=https://ishasystems.com/crm
+   ESPOCRM_DATABASE_HOST=host.docker.internal   # provided via extra_hosts: host-gateway
+   ESPOCRM_DATABASE_NAME=espocrm
+   ESPOCRM_DATABASE_USER=espocrm
+   ESPOCRM_DATABASE_PASSWORD=<strong-password>
+   ESPOCRM_ADMIN_USERNAME=admin
+   ESPOCRM_ADMIN_PASSWORD=<strong-password>
+   ```
+
+   `host.docker.internal` is aliased to the Docker gateway in the compose file, so it works on Linux too. An external/managed database works the same way — just set its hostname.
+
+4. `./deploy.sh` (or push to `master` — CI runs the same commands). Only `docker-compose.prod.yml` is used, so no containerized database is started.
+
+### Operations
+
+| Task | Command |
+| --- | --- |
+| Logs | `docker logs -f ishasystems-espocrm` / `…-espocrm-daemon` |
+| Console | `docker exec -it ishasystems-espocrm bash` then `bin/command` |
+| Backup | `docker run --rm -v ishasystems_espocrm-data:/d -v $PWD:/b alpine tar czf /b/espocrm-data.tgz -C /d .` (same for `espocrm-custom`, `espocrm-custom-client`) plus `pg_dump espocrm` |
+| Upgrade | bump the image tag (`espocrm:10.2-apache`), `docker compose -f docker-compose.prod.yml pull && up -d`; migrations run on start — back up first |
+
+- Volumes are prefixed by the compose project: `ishasystems_espocrm-data`, `ishasystems_espocrm-custom`, `ishasystems_espocrm-custom-client`, `ishasystems_espocrm-db`. `data/` holds `config.php`, uploads and logs.
+- Background jobs run in `espocrm-daemon` (`daemon.php`); it exits and is restarted by Docker until the web container is ready, so early "Waiting for the main container to be ready…" lines are normal.
+- The image tag is pinned on purpose — upgrade deliberately, not on every deploy.
+- nginx allows 50M request bodies for `/crm`, matching the image's PHP `post_max_size` / `upload_max_filesize`.

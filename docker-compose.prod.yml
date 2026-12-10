@@ -1,5 +1,22 @@
 version: '3.8'
 
+# Shared EspoCRM settings. The database host defaults to the containerized
+# Postgres below; on the server set ESPOCRM_DATABASE_HOST in .env to point at
+# the host-installed Postgres (see README).
+x-espocrm-env: &espocrm-env
+  ESPOCRM_DATABASE_PLATFORM: Postgresql
+  ESPOCRM_DATABASE_HOST: ${ESPOCRM_DATABASE_HOST:-espocrm-db}
+  ESPOCRM_DATABASE_PORT: ${ESPOCRM_DATABASE_PORT:-5432}
+  ESPOCRM_DATABASE_NAME: ${ESPOCRM_DATABASE_NAME:-espocrm}
+  ESPOCRM_DATABASE_USER: ${ESPOCRM_DATABASE_USER:-espocrm}
+  ESPOCRM_DATABASE_PASSWORD: ${ESPOCRM_DATABASE_PASSWORD:-change-me}
+  ESPOCRM_ADMIN_USERNAME: ${ESPOCRM_ADMIN_USERNAME:-admin}
+  ESPOCRM_ADMIN_PASSWORD: ${ESPOCRM_ADMIN_PASSWORD:-change-me}
+  # Install-time site URL.
+  ESPOCRM_SITE_URL: ${ESPOCRM_SITE_URL:-http://localhost:8085/crm}
+  # Re-applied on every container start, so switching local/prod only needs .env.
+  ESPOCRM_CONFIG_SITE_URL: ${ESPOCRM_SITE_URL:-http://localhost:8085/crm}
+
 services:
   ishasystems-web:
     build:
@@ -45,6 +62,56 @@ services:
       ALLOWED_SENDER_DOMAINS: "ishasystems.com"
     networks:
       - ishasystems-network
+
+  # EspoCRM is served at ishasystems.com/crm by the web container's nginx,
+  # which strips the /crm prefix and proxies to this container.
+  espocrm:
+    image: espocrm:10.1-apache
+    container_name: ishasystems-espocrm
+    restart: unless-stopped
+    environment: *espocrm-env
+    volumes:
+      - espocrm-data:/var/www/html/data
+      - espocrm-custom:/var/www/html/custom
+      - espocrm-custom-client:/var/www/html/client/custom
+    expose:
+      - "80"
+    # Lets the container reach a Postgres installed on the Docker host
+    # (Linux needs this; Docker Desktop provides the name already).
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks:
+      - ishasystems-network
+    healthcheck:
+      test: ["CMD", "bin/command", "app-check"]
+      start_period: 60s
+      interval: 60s
+      timeout: 20s
+      retries: 3
+
+  # Background jobs (scheduled jobs, email fetching, etc.).
+  espocrm-daemon:
+    image: espocrm:10.1-apache
+    container_name: ishasystems-espocrm-daemon
+    restart: unless-stopped
+    entrypoint: docker-daemon.sh
+    environment: *espocrm-env
+    volumes_from:
+      - espocrm
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      - espocrm
+    networks:
+      - ishasystems-network
+
+  # Containerized Postgres for local development lives in
+  # docker-compose.crm-local.yml, so this file stays safe for the server and CI.
+
+volumes:
+  espocrm-data:
+  espocrm-custom:
+  espocrm-custom-client:
 
 networks:
   ishasystems-network:
