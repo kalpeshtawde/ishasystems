@@ -10,6 +10,7 @@ interface HomeProps {
 /** Hero auto-rotating project showcase — reuses the portfolio screenshots
  *  plus dedicated mobile screenshots for the phone preview. */
 const HERO_PROJECTS = [
+  { src: '/tgiys/tgiys_homepage.jpg', mobile: '/mobile-previews/tgiys-mobile.png', url: 'thegirlintheyellowsweater.com', alt: 'The Girl in the Yellow Sweater website built by ISHA Systems' },
   { src: '/mcc/mcc_homepage_new.webp', mobile: '/mobile-previews/mavi-mobile.png', url: 'mavicollisioncenter.com', alt: 'Mavi Collision Center website built by ISHA Systems' },
   { src: '/nearinsanity/near_insanity_homepage.jpg', mobile: '/mobile-previews/near-insanity-mobile.png', url: 'nearinsanity.com', alt: 'Near Insanity website built by ISHA Systems' },
   { src: '/ppc/ppc_homepage.jpg', mobile: '/mobile-previews/pypycode-mobile.png', url: 'pypycode.com', alt: 'PyPyCode.com website built by ISHA Systems' },
@@ -637,7 +638,34 @@ export const Home: React.FC<HomeProps> = ({ setCurrentTab }) => {
 
           {/* Portfolio Grid */}
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
-            {/* Card 1: Mavi Collision Center */}
+            {/* Newest first — add new projects at the top */}
+            {/* Card: The Girl in the Yellow Sweater */}
+            <div className="bg-white rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-2 hover:shadow-xl" style={{ boxShadow: '0 4px 24px rgba(15,31,77,0.08)', border: '1px solid #e2edf7' }}>
+              <div className="border border-slate-200 rounded-t-lg overflow-hidden">
+                <div className="h-6 bg-slate-100 border-b border-slate-200 flex items-center px-3 gap-1.5">
+                  <span className="w-2 h-2 rounded-full bg-slate-300" />
+                  <span className="w-2 h-2 rounded-full bg-slate-300" />
+                  <span className="w-2 h-2 rounded-full bg-slate-300" />
+                </div>
+                <div className="h-56 relative overflow-hidden">
+                  <img src="/tgiys/tgiys_homepage.jpg" alt="The Girl in the Yellow Sweater — author website designed by ISHA Systems LLC" loading="lazy" className="w-full h-full object-cover" />
+                  <span className="absolute top-3 right-3 bg-green-500 text-white text-xs font-bold px-3 py-1 rounded-full">{t.home.delivered}</span>
+                </div>
+              </div>
+              <div className="p-5">
+                <span className="inline-block bg-[#f0f7ff] text-[#0ea5e9] text-xs font-semibold px-3 py-1 rounded-full mb-3">{t.portfolio.catBook}</span>
+                <h3 className="text-[#0f1f4d] font-bold text-lg mb-3" style={{ fontFamily: 'Plus Jakarta Sans, sans-serif' }}>The Girl in the Yellow Sweater</h3>
+                <div className="flex flex-wrap gap-2 mb-4">
+                  <span className="bg-[#f1f5f9] text-[#64748b] text-xs px-2 py-1 rounded-full">{t.portfolio.landingPage}</span>
+                  <span className="bg-[#f1f5f9] text-[#64748b] text-xs px-2 py-1 rounded-full">{t.portfolio.customDomain}</span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <a href="https://thegirlintheyellowsweater.com/" target="_blank" rel="noopener noreferrer" className="text-[#0f1f4d] font-semibold text-sm hover:text-[#EA580C] transition-colors cursor-pointer">{t.home.viewSite}</a>
+                </div>
+              </div>
+            </div>
+
+            {/* Card: Mavi Collision Center */}
             <div className="bg-white rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-2 hover:shadow-xl" style={{ boxShadow: '0 4px 24px rgba(15,31,77,0.08)', border: '1px solid #e2edf7' }}>
               <div className="border border-slate-200 rounded-t-lg overflow-hidden">
                 <div className="h-6 bg-slate-100 border-b border-slate-200 flex items-center px-3 gap-1.5">
@@ -667,7 +695,7 @@ export const Home: React.FC<HomeProps> = ({ setCurrentTab }) => {
               </div>
             </div>
 
-            {/* Card 2: Near Insanity */}
+            {/* Card: Near Insanity */}
             <div className="bg-white rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-2 hover:shadow-xl" style={{ boxShadow: '0 4px 24px rgba(15,31,77,0.08)', border: '1px solid #e2edf7' }}>
               <div className="border border-slate-200 rounded-t-lg overflow-hidden">
                 <div className="h-6 bg-slate-100 border-b border-slate-200 flex items-center px-3 gap-1.5">
@@ -692,34 +720,6 @@ export const Home: React.FC<HomeProps> = ({ setCurrentTab }) => {
                 </div>
               </div>
             </div>
-
-            {/* Card 3: PyPyCode.com */}
-            <div className="bg-white rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-2 hover:shadow-xl" style={{ boxShadow: '0 4px 24px rgba(15,31,77,0.08)', border: '1px solid #e2edf7' }}>
-              <div className="border border-slate-200 rounded-t-lg overflow-hidden">
-                <div className="h-6 bg-slate-100 border-b border-slate-200 flex items-center px-3 gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-slate-300" />
-                  <span className="w-2 h-2 rounded-full bg-slate-300" />
-                  <span className="w-2 h-2 rounded-full bg-slate-300" />
-                </div>
-                <div className="h-56 relative overflow-hidden">
-                  <img src="/ppc/ppc_homepage.jpg" alt="PyPyCode.com — affordable small business website designed by ISHA Systems LLC" loading="lazy" className="w-full h-full object-cover" />
-                  <span className="absolute top-3 right-3 bg-green-500 text-white text-xs font-bold px-3 py-1 rounded-full">{t.home.delivered}</span>
-                </div>
-              </div>
-              <div className="p-5">
-                <span className="inline-block bg-[#f0f7ff] text-[#0ea5e9] text-xs font-semibold px-3 py-1 rounded-full mb-3">{t.home.catTech}</span>
-                <h3 className="text-[#0f1f4d] font-bold text-lg mb-3" style={{ fontFamily: 'Plus Jakarta Sans, sans-serif' }}>PyPyCode.com</h3>
-                <div className="flex flex-wrap gap-2 mb-4">
-                  <span className="bg-[#f1f5f9] text-[#64748b] text-xs px-2 py-1 rounded-full">{t.home.pages10}</span>
-                  <span className="bg-[#f1f5f9] text-[#64748b] text-xs px-2 py-1 rounded-full">{t.home.customEmail}</span>
-                  <span className="bg-[#f1f5f9] text-[#64748b] text-xs px-2 py-1 rounded-full">{t.home.liveIn5}</span>
-                </div>
-                <div className="flex items-center justify-between">
-                  <a href="https://pypycode.com" target="_blank" rel="noopener noreferrer" className="text-[#0f1f4d] font-semibold text-sm hover:text-[#EA580C] transition-colors cursor-pointer">{t.home.viewSite}</a>
-                </div>
-              </div>
-            </div>
-
           </div>
 
           {/* Portfolio CTA */}

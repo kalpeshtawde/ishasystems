@@ -63,10 +63,10 @@ const SEO_BY_LANG: Record<Lang, Record<string, PageSeo>> = {
       imageAlt: 'ISHA Systems LLC pricing — $0 setup fee and $19.99 per month, everything included.',
     },
     portfolio: {
-      title: 'Our Work — Small Business Websites Built by ISHA Systems LLC',
+      title: 'Our Work — Small Business & Author Websites Built by ISHA Systems LLC',
       description:
-        'See affordable small business websites designed by ISHA Systems LLC for clients across the US & Canada. Every site delivered in under 7 days with free domain and hosting included.',
-      imageAlt: 'Portfolio of small business websites designed and hosted by ISHA Systems LLC.',
+        'See recent work by ISHA Systems LLC — including The Girl in the Yellow Sweater, All Corner Media, Mavi Collision Center and more. Affordable small business and author websites, delivered in under 7 days with domain and hosting included.',
+      imageAlt: 'Portfolio of small business and author websites designed and hosted by ISHA Systems LLC.',
     },
     contact: {
       title: 'Get Your Small Business Website — $0 to Start | ISHA Systems LLC',
@@ -108,10 +108,10 @@ const SEO_BY_LANG: Record<Lang, Record<string, PageSeo>> = {
       imageAlt: 'Precios de ISHA Systems LLC — $0 de configuración y $19.99 al mes, todo incluido.',
     },
     portfolio: {
-      title: 'Nuestro Trabajo — Sitios Web para Pequeñas Empresas por ISHA Systems LLC',
+      title: 'Nuestro Trabajo — Sitios Web para Pequeñas Empresas y Autores por ISHA Systems LLC',
       description:
-        'Vea sitios web asequibles para pequeñas empresas diseñados por ISHA Systems LLC para clientes en EE. UU. y Canadá. Cada sitio se entrega en menos de 7 días con dominio y hosting incluidos.',
-      imageAlt: 'Portafolio de sitios web para pequeñas empresas diseñados y alojados por ISHA Systems LLC.',
+        'Vea trabajos recientes de ISHA Systems LLC — incluidos The Girl in the Yellow Sweater, All Corner Media, Mavi Collision Center y más. Sitios web asequibles para pequeñas empresas y autores, entregados en menos de 7 días con dominio y hosting incluidos.',
+      imageAlt: 'Portafolio de sitios web para pequeñas empresas y autores diseñados y alojados por ISHA Systems LLC.',
     },
     contact: {
       title: 'Obtenga el Sitio Web de su Pequeña Empresa — $0 para Empezar | ISHA Systems LLC',
@@ -244,6 +244,113 @@ function buildJsonLd(lang: Lang) {
   };
 }
 
+/** Projects shown on /portfolio, newest first. Used for CollectionPage JSON-LD. */
+const PORTFOLIO_PROJECTS = [
+  {
+    name: 'The Girl in the Yellow Sweater',
+    url: 'https://thegirlintheyellowsweater.com/',
+    description: {
+      en: 'Author and book launch website for a cold-case thriller by Franklin Stalwart.',
+      es: 'Sitio web de autor y lanzamiento de libro para un thriller de caso sin resolver de Franklin Stalwart.',
+    },
+  },
+  {
+    name: 'All Corner Media',
+    url: 'https://allcornermedia.com',
+    description: {
+      en: 'Website for a full-service media and growth studio.',
+      es: 'Sitio web para un estudio de medios y crecimiento de servicio completo.',
+    },
+  },
+  {
+    name: 'PyPyCode.com',
+    url: 'https://pypycode.com',
+    description: {
+      en: 'Coding education platform for learning Python.',
+      es: 'Plataforma de educación de programación para aprender Python.',
+    },
+  },
+  {
+    name: 'Mavi Collision Center',
+    url: 'https://mavicollisioncenter.com',
+    description: {
+      en: 'Auto body and collision repair website with local SEO.',
+      es: 'Sitio web de taller de carrocería y reparación de colisiones con SEO local.',
+    },
+  },
+  {
+    name: 'Kid Buzz Daily',
+    url: 'https://kidbuzzdaily.com',
+    description: {
+      en: 'Kid-safe daily news and classroom content website.',
+      es: 'Sitio web de noticias diarias seguras para niños y contenido para el aula.',
+    },
+  },
+  {
+    name: 'League of Tennis',
+    url: null,
+    description: {
+      en: 'Sports league platform for leagues, ladders and tournaments.',
+      es: 'Plataforma de ligas deportivas para ligas, escaleras y torneos.',
+    },
+  },
+  {
+    name: 'Near Insanity',
+    url: 'https://nearinsanity.com',
+    description: {
+      en: 'Cartoon storefront and e-commerce website.',
+      es: 'Tienda de dibujos animados y sitio web de comercio electrónico.',
+    },
+  },
+];
+
+/** Builds a CollectionPage + ItemList graph describing the portfolio projects. */
+function buildPortfolioJsonLd(lang: Lang) {
+  const seo = SEO_BY_LANG[lang].portfolio;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    '@id': `${SITE_ORIGIN}/portfolio#webpage`,
+    url: `${SITE_ORIGIN}/portfolio`,
+    name: seo.title,
+    description: seo.description,
+    isPartOf: { '@type': 'WebSite', name: 'ISHA Systems LLC', url: SITE_ORIGIN },
+    about: { '@id': `${SITE_ORIGIN}/#organization` },
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: PORTFOLIO_PROJECTS.length,
+      itemListElement: PORTFOLIO_PROJECTS.map((project, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        item: {
+          '@type': 'WebSite',
+          name: project.name,
+          ...(project.url ? { url: project.url } : {}),
+          description: project.description[lang],
+        },
+      })),
+    },
+  };
+}
+
+/** Adds the portfolio graph only on /portfolio; removes it on other tabs. */
+function injectPortfolioJsonLd(lang: Lang, tab: string) {
+  const id = 'seo-jsonld-portfolio';
+  const existing = document.getElementById(id);
+  if (tab !== 'portfolio') {
+    existing?.remove();
+    return;
+  }
+  let script = existing as HTMLScriptElement | null;
+  if (!script) {
+    script = document.createElement('script');
+    script.id = id;
+    script.type = 'application/ld+json';
+    document.head.appendChild(script);
+  }
+  script.textContent = JSON.stringify(buildPortfolioJsonLd(lang));
+}
+
 /** Injects/replaces the dynamic ProfessionalService JSON-LD for the language. */
 function injectJsonLd(lang: Lang) {
   const id = 'seo-jsonld-professional-service';
@@ -305,4 +412,5 @@ export function applySeo(tab: string, lang: Lang) {
 
   // Structured data
   injectJsonLd(lang);
+  injectPortfolioJsonLd(lang, tab);
 }

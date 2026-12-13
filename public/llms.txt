@@ -34,10 +34,13 @@ Isha Systems LLC is a subscription-based web design and hosting service. We hand
 
 ## Portfolio
 
+- **The Girl in the Yellow Sweater** — author and book launch website for a cold-case thriller by Franklin Stalwart. https://thegirlintheyellowsweater.com/
+- **All Corner Media** — website for a full-service media and growth studio. https://allcornermedia.com
 - **PyPyCode.com** — technology / coding education website.
-- **Mavi Collision Center** — automotive collision repair website.
+- **Mavi Collision Center** — automotive collision repair website with local SEO.
 - **Kid Buzz Daily** — kids news and content website.
 - **League of Tennis** — sports league website.
+- **Near Insanity** — cartoon storefront and e-commerce website.
 
 ## Tech Stack
 
