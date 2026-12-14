@@ -12,6 +12,13 @@ import { useLanguage } from './i18n';
 import { applySeo } from './seo';
 import { ChatWidget } from './components/ChatWidget';
 
+/**
+ * Legacy in-house chat widget. Disabled in favor of the DropChat widget loaded
+ * from index.html. The component and backend route are kept intact so this can
+ * be re-enabled by flipping the flag if we ever need to roll back.
+ */
+const LEGACY_CHAT_ENABLED = false;
+
 function App() {
   // Active UI language (en / es) drives localized <head> metadata.
   const { lang } = useLanguage();
@@ -74,7 +81,7 @@ function App() {
         </main>
       </div>
       <Footer />
-      <ChatWidget />
+      {LEGACY_CHAT_ENABLED && <ChatWidget />}
     </div>
   );
 }
