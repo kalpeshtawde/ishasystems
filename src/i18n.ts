@@ -12,6 +12,9 @@ export const translations = {
     nav: {
       pricing: 'Pricing',
       portfolio: 'Portfolio',
+      products: 'Products',
+      dropchat: 'DropChat',
+      dropchatDesc: 'AI website assistant for your business',
       contact: 'Contact Us',
       getStarted: 'GET STARTED',
     },
@@ -530,6 +533,9 @@ export const translations = {
     nav: {
       pricing: 'Precios',
       portfolio: 'Portafolio',
+      products: 'Productos',
+      dropchat: 'DropChat',
+      dropchatDesc: 'Asistente web con IA para tu negocio',
       contact: 'Contáctanos',
       getStarted: 'EMPEZAR',
     },

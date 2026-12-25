@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Bot, ChevronDown, ExternalLink, Menu, X } from 'lucide-react';
 import { useLanguage } from '../i18n';
 
 interface NavbarProps {
@@ -42,9 +42,11 @@ const LanguageToggle: React.FC = () => {
 export const Navbar: React.FC<NavbarProps> = ({ currentTab, setCurrentTab }) => {
   const { t } = useLanguage();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [productsOpen, setProductsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const lastScrollY = useRef(0);
+  const productsRef = useRef<HTMLDivElement>(null);
 
   // Show a shadow once the page scrolls, and tuck the header away while
   // scrolling down so it doesn't eat mobile viewport. Any upward scroll
@@ -72,6 +74,23 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTab, setCurrentTab }) => 
     return () => window.removeEventListener('scroll', onScroll);
   }, [menuOpen]);
 
+  // Close the Products dropdown on outside click or Escape.
+  useEffect(() => {
+    if (!productsOpen) return;
+    const onPointerDown = (event: MouseEvent) => {
+      if (!productsRef.current?.contains(event.target as Node)) setProductsOpen(false);
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setProductsOpen(false);
+    };
+    document.addEventListener('mousedown', onPointerDown);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', onPointerDown);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [productsOpen]);
+
   // Navigate then close the mobile menu
   const handleNav = (tab: string) => {
     setCurrentTab(tab);
@@ -92,7 +111,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTab, setCurrentTab }) => 
           </div>
 
           <div className="flex items-center gap-4 md:gap-8">
-            <div className="hidden md:flex items-center gap-8">
+            <div className="hidden lg:flex items-center gap-8">
               <button
                 onClick={() => handleNav('pricing')}
                 className={`text-sm font-medium transition-colors ${currentTab === 'pricing' ? 'text-[#0ea5e9]' : 'text-[#374151] hover:text-[#0ea5e9]'}`}
@@ -105,6 +124,38 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTab, setCurrentTab }) => 
               >
                 {t.nav.portfolio}
               </button>
+              <div className="relative" ref={productsRef}>
+                <button
+                  type="button"
+                  onClick={() => setProductsOpen((open) => !open)}
+                  aria-expanded={productsOpen}
+                  aria-haspopup="true"
+                  className={`inline-flex items-center gap-1 text-sm font-medium transition-colors ${productsOpen ? 'text-[#0ea5e9]' : 'text-[#374151] hover:text-[#0ea5e9]'}`}
+                >
+                  {t.nav.products}
+                  <ChevronDown className={`h-4 w-4 transition-transform ${productsOpen ? 'rotate-180' : ''}`} />
+                </button>
+                {productsOpen && (
+                  <div className="absolute left-1/2 top-full z-50 mt-3 w-72 -translate-x-1/2 rounded-xl border border-[#e2edf7] bg-white p-2 shadow-[0_18px_40px_rgba(15,31,77,0.16)]">
+                    <a
+                      href="https://dropchat.ishasystems.com/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => setProductsOpen(false)}
+                      className="flex items-start gap-3 rounded-lg p-3 transition-colors hover:bg-[#f8fafc]"
+                    >
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#f0f7ff] text-[#0ea5e9]">
+                        <Bot className="h-5 w-5" />
+                      </span>
+                      <span className="flex-1">
+                        <span className="block text-sm font-semibold text-[#0f1f4d]">{t.nav.dropchat}</span>
+                        <span className="mt-0.5 block text-xs leading-snug text-[#64748b]">{t.nav.dropchatDesc}</span>
+                      </span>
+                      <ExternalLink className="mt-0.5 h-4 w-4 shrink-0 text-[#94a3b8]" />
+                    </a>
+                  </div>
+                )}
+              </div>
               <button
                 onClick={() => handleNav('contact')}
                 className={`text-sm font-medium transition-colors ${currentTab === 'contact' ? 'text-[#0ea5e9]' : 'text-[#374151] hover:text-[#0ea5e9]'}`}
@@ -115,14 +166,14 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTab, setCurrentTab }) => 
                 onClick={() => handleNav('contact')}
                 className="bg-[#EA580C] hover:bg-[#C2410C] text-white text-sm font-bold px-6 py-2.5 rounded-lg transition-all shadow-md"
               >
-                {t.home.heroCtaButton}
+                {t.nav.getStarted}
               </button>
             </div>
             <LanguageToggle />
             {/* Mobile hamburger toggle */}
             <button
               type="button"
-              className="md:hidden inline-flex items-center justify-center text-[#0f1f4d] p-1"
+              className="lg:hidden inline-flex items-center justify-center text-[#0f1f4d] p-1"
               aria-label="Toggle menu"
               aria-expanded={menuOpen}
               onClick={() => setMenuOpen((open) => !open)}
@@ -135,7 +186,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTab, setCurrentTab }) => 
 
       {/* Mobile menu panel */}
       {menuOpen && (
-        <div className="md:hidden border-t border-[#e2edf7] bg-white px-4 sm:px-6 py-4 flex flex-col gap-2">
+        <div className="lg:hidden border-t border-[#e2edf7] bg-white px-4 sm:px-6 py-4 flex flex-col gap-2">
           <button
             onClick={() => handleNav('pricing')}
             className={`text-left text-sm font-medium py-2 transition-colors ${currentTab === 'pricing' ? 'text-[#0ea5e9]' : 'text-[#374151] hover:text-[#0ea5e9]'}`}
@@ -148,6 +199,24 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTab, setCurrentTab }) => 
           >
             {t.nav.portfolio}
           </button>
+          <div className="mt-1 border-t border-[#e2edf7] pt-2">
+            <p className="px-1 pb-1 pt-2 text-[11px] font-bold uppercase tracking-widest text-[#94a3b8]">
+              {t.nav.products}
+            </p>
+            <a
+              href="https://dropchat.ishasystems.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMenuOpen(false)}
+              className="flex items-center justify-between py-2 text-sm font-medium text-[#374151] transition-colors hover:text-[#0ea5e9]"
+            >
+              <span className="inline-flex items-center gap-2">
+                <Bot className="h-4 w-4 text-[#0ea5e9]" />
+                {t.nav.dropchat}
+              </span>
+              <ExternalLink className="h-4 w-4 text-[#94a3b8]" />
+            </a>
+          </div>
           <button
             onClick={() => handleNav('contact')}
             className={`text-left text-sm font-medium py-2 transition-colors ${currentTab === 'contact' ? 'text-[#0ea5e9]' : 'text-[#374151] hover:text-[#0ea5e9]'}`}
@@ -158,7 +227,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTab, setCurrentTab }) => 
             onClick={() => handleNav('contact')}
             className="bg-[#EA580C] hover:bg-[#C2410C] text-white text-sm font-bold px-6 py-2.5 rounded-lg transition-all shadow-md text-center mt-1"
           >
-            {t.home.heroCtaButton}
+            {t.nav.getStarted}
           </button>
         </div>
       )}
