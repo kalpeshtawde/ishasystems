@@ -10,7 +10,6 @@ interface HomeProps {
 /** Hero auto-rotating project showcase — reuses the portfolio screenshots
  *  plus dedicated mobile screenshots for the phone preview. */
 const HERO_PROJECTS = [
-  { src: '/tgiys/tgiys_homepage.jpg', mobile: '/mobile-previews/tgiys-mobile.png', url: 'thegirlintheyellowsweater.com', alt: 'The Girl in the Yellow Sweater website built by ISHA Systems' },
   { src: '/mcc/mcc_homepage_new.webp', mobile: '/mobile-previews/mavi-mobile.png', url: 'mavicollisioncenter.com', alt: 'Mavi Collision Center website built by ISHA Systems' },
   { src: '/nearinsanity/near_insanity_homepage.jpg', mobile: '/mobile-previews/near-insanity-mobile.png', url: 'nearinsanity.com', alt: 'Near Insanity website built by ISHA Systems' },
   { src: '/ppc/ppc_homepage.jpg', mobile: '/mobile-previews/pypycode-mobile.png', url: 'pypycode.com', alt: 'PyPyCode.com website built by ISHA Systems' },
