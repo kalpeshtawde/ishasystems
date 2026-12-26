@@ -35,7 +35,7 @@ import requests
 API_BASE = 'https://nearinsanity.com/api/v1'
 SMTP2GO_ENDPOINT = 'https://api.smtp2go.com/v3/email/send'
 
-DEFAULT_RECIPIENT = 'kalpeshtawde@outlook.com'
+DEFAULT_RECIPIENT = 'beachside11@cox.net'
 DEFAULT_SENDER = 'support@ishasystems.com'
 
 # The API's `users` total includes the admin account(s), which are not real
