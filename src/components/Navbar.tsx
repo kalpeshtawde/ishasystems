@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Bot, ChevronDown, ExternalLink, Menu, X } from 'lucide-react';
+import { ChevronDown, ExternalLink, Menu, X } from 'lucide-react';
 import { useLanguage } from '../i18n';
 
 interface NavbarProps {
@@ -144,9 +144,12 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTab, setCurrentTab }) => 
                       onClick={() => setProductsOpen(false)}
                       className="flex items-start gap-3 rounded-lg p-3 transition-colors hover:bg-[#f8fafc]"
                     >
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#f0f7ff] text-[#0ea5e9]">
-                        <Bot className="h-5 w-5" />
-                      </span>
+                      <img
+                        src="/dropchat-logo.svg"
+                        alt=""
+                        aria-hidden="true"
+                        className="h-9 w-9 shrink-0"
+                      />
                       <span className="flex-1">
                         <span className="block text-sm font-semibold text-[#0f1f4d]">{t.nav.dropchat}</span>
                         <span className="mt-0.5 block text-xs leading-snug text-[#64748b]">{t.nav.dropchatDesc}</span>
@@ -211,7 +214,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTab, setCurrentTab }) => 
               className="flex items-center justify-between py-2 text-sm font-medium text-[#374151] transition-colors hover:text-[#0ea5e9]"
             >
               <span className="inline-flex items-center gap-2">
-                <Bot className="h-4 w-4 text-[#0ea5e9]" />
+                <img src="/dropchat-logo.svg" alt="" aria-hidden="true" className="h-4 w-4" />
                 {t.nav.dropchat}
               </span>
               <ExternalLink className="h-4 w-4 text-[#94a3b8]" />
