@@ -475,20 +475,20 @@ export const Home: React.FC<HomeProps> = ({ setCurrentTab }) => {
       <div style={{ background: '#ffffff', borderTop: '0.5px solid #eeeeee' }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <div className="flex flex-wrap justify-center gap-8 md:gap-14" style={{ fontFamily: 'DM Sans, sans-serif' }}>
-            <span className="flex items-center gap-2" style={{ fontSize: '16px', color: '#444444' }}>
-              <Clock style={{ width: '16px', height: '16px', color: '#1D9E75' }} />
+            <span className="flex items-center gap-2" style={{ fontSize: '17px', fontWeight: 600, letterSpacing: '0.04em', textTransform: 'uppercase', color: '#444444' }}>
+              <Clock style={{ width: '18px', height: '18px', color: '#1D9E75' }} />
               {t.home.trustBarDelivered}
             </span>
-            <span className="flex items-center gap-2" style={{ fontSize: '16px', color: '#444444' }}>
-              <Gift style={{ width: '16px', height: '16px', color: '#1D9E75' }} />
+            <span className="flex items-center gap-2" style={{ fontSize: '17px', fontWeight: 600, letterSpacing: '0.04em', textTransform: 'uppercase', color: '#444444' }}>
+              <Gift style={{ width: '18px', height: '18px', color: '#1D9E75' }} />
               {t.home.trustBarSetupFee}
             </span>
-            <span className="flex items-center gap-2" style={{ fontSize: '16px', color: '#444444' }}>
-              <Lock style={{ width: '16px', height: '16px', color: '#1D9E75' }} />
+            <span className="flex items-center gap-2" style={{ fontSize: '17px', fontWeight: 600, letterSpacing: '0.04em', textTransform: 'uppercase', color: '#444444' }}>
+              <Lock style={{ width: '18px', height: '18px', color: '#1D9E75' }} />
               {t.home.trustBarCancel}
             </span>
-            <span className="flex items-center gap-2" style={{ fontSize: '16px', color: '#444444' }}>
-              <CheckCircle2 style={{ width: '16px', height: '16px', color: '#1D9E75' }} />
+            <span className="flex items-center gap-2" style={{ fontSize: '17px', fontWeight: 600, letterSpacing: '0.04em', textTransform: 'uppercase', color: '#444444' }}>
+              <CheckCircle2 style={{ width: '18px', height: '18px', color: '#1D9E75' }} />
               {t.home.trustBarFree}
             </span>
           </div>
