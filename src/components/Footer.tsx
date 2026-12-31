@@ -17,8 +17,9 @@ export const Footer: React.FC = () => {
           <div className="text-sm text-center md:text-left">
             {t.footer.tagline}
           </div>
-          <div className="text-sm md:text-right text-slate-300">
-            {t.footer.managed}
+          <div className="text-sm md:text-right">
+            <p className="font-semibold text-white">{t.footer.founderName}</p>
+            <p className="text-xs text-slate-400">{t.footer.founderTitle}</p>
           </div>
         </div>
         <div className="pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs">

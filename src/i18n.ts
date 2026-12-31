@@ -403,6 +403,8 @@ export const translations = {
       tagline:
         'High-performance, enterprise-grade static web architecture engineered for local and small businesses.',
       managed: 'Managed by a 15+ Yrs Experience Staff Engineer',
+      founderName: 'Trupti Jamdar',
+      founderTitle: 'Founder & Developer',
       rights: 'All rights reserved.',
       privacy: 'Privacy Policy',
       terms: 'Terms of Service',
@@ -926,6 +928,8 @@ export const translations = {
       tagline:
         'Arquitectura web estática de alto rendimiento y grado empresarial diseñada para negocios locales y pequeños.',
       managed: 'Gestionado por un Ingeniero de Planta con más de 15 años de experiencia',
+      founderName: 'Trupti Jamdar',
+      founderTitle: 'Fundadora y Desarrolladora',
       rights: 'Todos los derechos reservados.',
       privacy: 'Política de Privacidad',
       terms: 'Términos de Servicio',
