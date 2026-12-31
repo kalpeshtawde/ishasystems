@@ -205,6 +205,33 @@ export const Home: React.FC<HomeProps> = ({ setCurrentTab }) => {
     { id: 'pro', tab: t.home.featProTab, title: t.home.featProTitle, lead: t.home.featProLead, body: t.home.featProBody },
   ];
 
+  const workProjects = [
+    {
+      name: 'Mavi Collision Center',
+      description: t.home.mccOutcome,
+      url: 'https://mavicollisioncenter.com',
+      desktop: '/mcc/mcc_homepage_new.webp',
+      mobile: '/mobile-previews/mavi-mobile.png',
+      alt: 'Mavi Collision Center website designed by ISHA Systems LLC',
+    },
+    {
+      name: 'Near Insanity',
+      description: t.home.workDescNearInsanity,
+      url: 'https://nearinsanity.com',
+      desktop: '/nearinsanity/near_insanity_homepage.jpg',
+      mobile: '/mobile-previews/near-insanity-mobile.png',
+      alt: 'Near Insanity cartoon storefront website designed by ISHA Systems LLC',
+    },
+    {
+      name: 'The Girl in the Yellow Sweater',
+      description: t.home.workDescTgiys,
+      url: 'https://thegirlintheyellowsweater.com/',
+      desktop: '/tgiys/tgiys_homepage.jpg',
+      mobile: '/mobile-previews/tgiys-mobile.png',
+      alt: 'The Girl in the Yellow Sweater author website designed by ISHA Systems LLC',
+    },
+  ];
+
   return (
     <div>
       {/* ── Hero Section ── */}
@@ -596,112 +623,85 @@ export const Home: React.FC<HomeProps> = ({ setCurrentTab }) => {
       </section>
 
       {/* ── Our Work Portfolio Section ── */}
-      <section className="py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="bg-white py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {/* Section Header */}
-          <div className="text-center mb-16">
-            <span className="inline-block bg-[#0f1f4d] text-white text-xs font-bold tracking-widest uppercase px-4 py-2 rounded-full mb-6">
+          <div className="mb-14 text-center lg:mb-16">
+            <span className="mb-5 inline-block rounded-full bg-[#0f1f4d] px-4 py-2 text-xs font-bold tracking-widest text-white uppercase">
               {t.home.portfolioTag}
             </span>
-            <h2 className="text-4xl lg:text-[3rem] font-extrabold text-[#0f1f4d] mb-4" style={{ fontFamily: 'Plus Jakarta Sans, sans-serif' }}>
+            <h2
+              className="mx-auto max-w-4xl text-[2.1rem] leading-[1.02] font-extrabold tracking-[0.01em] text-[#0f1f4d] uppercase sm:text-[2.6rem] lg:text-[3.05rem]"
+              style={{ fontFamily: 'Plus Jakarta Sans, sans-serif' }}
+            >
               {t.home.portfolioTitle}
             </h2>
-            <p className="text-[#64748b] text-lg" style={{ fontFamily: 'DM Sans, sans-serif' }}>
+            <p
+              className="mx-auto mt-4 max-w-2xl text-[15px] leading-relaxed text-[#64748b]"
+              style={{ fontFamily: 'DM Sans, sans-serif' }}
+            >
               {t.home.portfolioSub}
             </p>
           </div>
 
-          {/* Portfolio Grid */}
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
-            {/* Newest first — add new projects at the top */}
-            {/* Card: The Girl in the Yellow Sweater */}
-            <div className="bg-white rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-2 hover:shadow-xl" style={{ boxShadow: '0 4px 24px rgba(15,31,77,0.08)', border: '1px solid #e2edf7' }}>
-              <div className="border border-slate-200 rounded-t-lg overflow-hidden">
-                <div className="h-6 bg-slate-100 border-b border-slate-200 flex items-center px-3 gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-slate-300" />
-                  <span className="w-2 h-2 rounded-full bg-slate-300" />
-                  <span className="w-2 h-2 rounded-full bg-slate-300" />
+          {/* Projects */}
+          <div className="grid gap-14 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+            {workProjects.map((project) => (
+              <article key={project.name} className="flex flex-col">
+                <div className="relative pb-9">
+                  <div className="overflow-hidden rounded-lg border border-[#e2e8f0] bg-white shadow-[0_26px_50px_-26px_rgba(15,31,77,0.55)]">
+                    <div className="flex items-center gap-1.5 border-b border-[#e2e8f0] bg-[#f8fafc] px-3 py-2">
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#cbd5e1]" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#cbd5e1]" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#cbd5e1]" />
+                    </div>
+                    <img
+                      src={project.desktop}
+                      alt={project.alt}
+                      loading="lazy"
+                      className="block aspect-[16/10] w-full object-cover object-top"
+                    />
+                  </div>
+                  <div className="absolute right-0 -bottom-1 w-[26%] max-w-[88px] overflow-hidden rounded-[12px] border-[3px] border-white bg-white shadow-[0_18px_30px_-12px_rgba(15,31,77,0.55)] ring-1 ring-[#0f1f4d]/10">
+                    <img
+                      src={project.mobile}
+                      alt=""
+                      aria-hidden="true"
+                      loading="lazy"
+                      className="block w-full"
+                    />
+                  </div>
                 </div>
-                <div className="h-56 relative overflow-hidden">
-                  <img src="/tgiys/tgiys_homepage.jpg" alt="The Girl in the Yellow Sweater — author website designed by ISHA Systems LLC" loading="lazy" className="w-full h-full object-cover" />
-                  <span className="absolute top-3 right-3 bg-green-500 text-white text-xs font-bold px-3 py-1 rounded-full">{t.home.delivered}</span>
-                </div>
-              </div>
-              <div className="p-5">
-                <span className="inline-block bg-[#f0f7ff] text-[#0ea5e9] text-xs font-semibold px-3 py-1 rounded-full mb-3">{t.portfolio.catBook}</span>
-                <h3 className="text-[#0f1f4d] font-bold text-lg mb-3" style={{ fontFamily: 'Plus Jakarta Sans, sans-serif' }}>The Girl in the Yellow Sweater</h3>
-                <div className="flex flex-wrap gap-2 mb-4">
-                  <span className="bg-[#f1f5f9] text-[#64748b] text-xs px-2 py-1 rounded-full">{t.portfolio.landingPage}</span>
-                  <span className="bg-[#f1f5f9] text-[#64748b] text-xs px-2 py-1 rounded-full">{t.portfolio.customDomain}</span>
-                </div>
-                <div className="flex items-center justify-between">
-                  <a href="https://thegirlintheyellowsweater.com/" target="_blank" rel="noopener noreferrer" className="text-[#0f1f4d] font-semibold text-sm hover:text-[#EA580C] transition-colors cursor-pointer">{t.home.viewSite}</a>
-                </div>
-              </div>
-            </div>
 
-            {/* Card: Mavi Collision Center */}
-            <div className="bg-white rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-2 hover:shadow-xl" style={{ boxShadow: '0 4px 24px rgba(15,31,77,0.08)', border: '1px solid #e2edf7' }}>
-              <div className="border border-slate-200 rounded-t-lg overflow-hidden">
-                <div className="h-6 bg-slate-100 border-b border-slate-200 flex items-center px-3 gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-slate-300" />
-                  <span className="w-2 h-2 rounded-full bg-slate-300" />
-                  <span className="w-2 h-2 rounded-full bg-slate-300" />
-                </div>
-                <div className="h-56 relative overflow-hidden">
-                  <img src="/mcc/mcc_homepage_new.webp" alt="Mavi Collision Center — affordable small business website designed by ISHA Systems LLC" loading="lazy" className="w-full h-full object-cover" />
-                  <span className="absolute top-3 right-3 bg-green-500 text-white text-xs font-bold px-3 py-1 rounded-full">{t.home.delivered}</span>
-                </div>
-              </div>
-              <div className="p-5">
-                <span className="inline-block bg-[#f0f7ff] text-[#0ea5e9] text-xs font-semibold px-3 py-1 rounded-full mb-3">{t.home.catAuto}</span>
-                <h3 className="text-[#0f1f4d] font-bold text-lg mb-1" style={{ fontFamily: 'Plus Jakarta Sans, sans-serif' }}>Mavi Collision Center</h3>
-                <p className="text-[#0F6E56] text-[13px] font-semibold mb-3" style={{ fontFamily: 'DM Sans, sans-serif' }}>
-                  {t.home.mccOutcome}
+                <h3
+                  className="mt-4 text-[19px] leading-tight font-extrabold tracking-[0.01em] text-[#0f1f4d] uppercase"
+                  style={{ fontFamily: 'Plus Jakarta Sans, sans-serif' }}
+                >
+                  {project.name}
+                </h3>
+                <p
+                  className="mt-2 flex-1 text-[14px] leading-relaxed text-[#64748b]"
+                  style={{ fontFamily: 'DM Sans, sans-serif' }}
+                >
+                  {project.description}
                 </p>
-                <div className="flex flex-wrap gap-2 mb-4">
-                  <span className="bg-[#f1f5f9] text-[#64748b] text-xs px-2 py-1 rounded-full">{t.home.pages10}</span>
-                  <span className="bg-[#f1f5f9] text-[#64748b] text-xs px-2 py-1 rounded-full">{t.home.customEmail}</span>
-                  <span className="bg-[#f1f5f9] text-[#64748b] text-xs px-2 py-1 rounded-full">{t.home.liveIn6}</span>
-                </div>
-                <div className="flex items-center justify-between">
-                  <a href="https://mavicollisioncenter.com" target="_blank" rel="noopener noreferrer" className="text-[#0f1f4d] font-semibold text-sm hover:text-[#EA580C] transition-colors cursor-pointer">{t.home.viewSite}</a>
-                </div>
-              </div>
-            </div>
-
-            {/* Card: Near Insanity */}
-            <div className="bg-white rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-2 hover:shadow-xl" style={{ boxShadow: '0 4px 24px rgba(15,31,77,0.08)', border: '1px solid #e2edf7' }}>
-              <div className="border border-slate-200 rounded-t-lg overflow-hidden">
-                <div className="h-6 bg-slate-100 border-b border-slate-200 flex items-center px-3 gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-slate-300" />
-                  <span className="w-2 h-2 rounded-full bg-slate-300" />
-                  <span className="w-2 h-2 rounded-full bg-slate-300" />
-                </div>
-                <div className="h-56 relative overflow-hidden">
-                  <img src="/nearinsanity/near_insanity_homepage.jpg" alt="Near Insanity — cartoon storefront website designed by ISHA Systems LLC" loading="lazy" className="w-full h-full object-cover" />
-                  <span className="absolute top-3 right-3 bg-green-500 text-white text-xs font-bold px-3 py-1 rounded-full">{t.home.delivered}</span>
-                </div>
-              </div>
-              <div className="p-5">
-                <span className="inline-block bg-[#f0f7ff] text-[#0ea5e9] text-xs font-semibold px-3 py-1 rounded-full mb-3">{t.home.catCartoon}</span>
-                <h3 className="text-[#0f1f4d] font-bold text-lg mb-3" style={{ fontFamily: 'Plus Jakarta Sans, sans-serif' }}>Near Insanity</h3>
-                <div className="flex flex-wrap gap-2 mb-4">
-                  <span className="bg-[#f1f5f9] text-[#64748b] text-xs px-2 py-1 rounded-full">{t.home.liveIn5}</span>
-                  <span className="bg-[#f1f5f9] text-[#64748b] text-xs px-2 py-1 rounded-full">{t.home.catCartoon}</span>
-                </div>
-                <div className="flex items-center justify-between">
-                  <a href="https://nearinsanity.com" target="_blank" rel="noopener noreferrer" className="text-[#0f1f4d] font-semibold text-sm hover:text-[#EA580C] transition-colors cursor-pointer">{t.home.viewSite}</a>
-                </div>
-              </div>
-            </div>
+                <a
+                  href={project.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-5 inline-flex w-fit items-center rounded-full bg-[#0f1f4d] px-6 py-2.5 text-[11.5px] font-bold tracking-[0.08em] text-white uppercase transition-colors hover:bg-[#1a3a6b]"
+                >
+                  {t.home.viewSite}
+                </a>
+              </article>
+            ))}
           </div>
 
           {/* Portfolio CTA */}
-          <div className="text-center">
+          <div className="mt-14 text-center">
             <button
               onClick={() => setCurrentTab('portfolio')}
-              className="mx-auto flex items-center gap-2 rounded-lg bg-[#EA580C] px-8 py-4 text-sm font-bold tracking-[0.04em] text-white uppercase shadow-lg transition-all hover:bg-[#C2410C]"
+              className="mx-auto flex items-center gap-2 rounded-full bg-[#EA580C] px-8 py-3.5 text-[13px] font-bold tracking-[0.06em] text-white uppercase shadow-lg transition-all hover:bg-[#C2410C]"
             >
               View Portfolio
             </button>
