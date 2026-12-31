@@ -245,7 +245,7 @@ export const Contact: React.FC = () => {
                   <button
                     type="submit"
                     disabled={loading}
-                    className="w-full py-3 bg-[#C84B2D] hover:bg-[#b54328] text-white font-semibold text-[15px] rounded-lg transition-all flex items-center justify-center gap-2 disabled:opacity-70"
+                    className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#C84B2D] py-3 text-[14px] font-bold tracking-[0.04em] text-white uppercase transition-all hover:bg-[#b54328] disabled:opacity-70"
                     style={{ fontFamily: 'DM Sans, sans-serif' }}
                   >
                     {loading ? (

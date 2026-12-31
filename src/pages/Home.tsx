@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowRight, ChevronLeft, ChevronRight, Clock, CheckCircle2, Lock, Gift, Check, Star } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Clock, CheckCircle2, Lock, Gift, Check, Star } from 'lucide-react';
 import { useLanguage } from '../i18n';
 import { MessengerIcon, WhatsAppIcon } from '../components/BrandIcons';
 
@@ -236,10 +236,10 @@ export const Home: React.FC<HomeProps> = ({ setCurrentTab }) => {
               {/* Main headline */}
               <h1 style={{
                 fontFamily: 'Plus Jakarta Sans, sans-serif',
-                fontWeight: 700,
+                fontWeight: 800,
                 fontSize: '36px',
                 lineHeight: 1.2,
-                color: '#1a1f2e',
+                color: '#0f1f4d',
                 marginBottom: '14px'
               }}>
                 {t.home.heroHeadlineNew}
@@ -270,7 +270,7 @@ export const Home: React.FC<HomeProps> = ({ setCurrentTab }) => {
                 marginBottom: '22px'
               }}>
                 <div style={{ flex: 1, padding: '14px 20px' }}>
-                  <div style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '12px', fontWeight: 600, color: '#64748b', marginBottom: '2px' }}>
+                  <div className="mb-1 min-h-[2.6em] sm:min-h-0" style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '15px', fontWeight: 600, color: '#475569' }}>
                     {t.home.heroOfferDesignTitle}
                   </div>
                   <div style={{ fontFamily: 'Plus Jakarta Sans, sans-serif', fontSize: '26px', fontWeight: 700, color: '#16A34A', lineHeight: 1.15 }}>
@@ -279,7 +279,7 @@ export const Home: React.FC<HomeProps> = ({ setCurrentTab }) => {
                 </div>
                 <div style={{ width: '1px', background: '#e2e8f0', margin: '12px 0' }} />
                 <div style={{ flex: 1, padding: '14px 20px' }}>
-                  <div style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '12px', fontWeight: 600, color: '#64748b', marginBottom: '2px' }}>
+                  <div className="mb-1 min-h-[2.6em] sm:min-h-0" style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '15px', fontWeight: 600, color: '#475569' }}>
                     {t.home.heroOfferHostingTitle}
                   </div>
                   <div style={{ lineHeight: 1.15 }}>
@@ -323,14 +323,15 @@ export const Home: React.FC<HomeProps> = ({ setCurrentTab }) => {
               {/* CTA row */}
               <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '16px' }}>
                 <button
-                  onClick={() => setCurrentTab('contact')}
+                  onClick={() => setCurrentTab('pricing')}
                   style={{
                     background: '#EA580C',
                     color: '#ffffff',
                     fontFamily: 'Plus Jakarta Sans, sans-serif',
                     fontWeight: 700,
                     fontSize: '14px',
-                    letterSpacing: '0.5px',
+                    letterSpacing: '0.6px',
+                    textTransform: 'uppercase',
                     padding: '13px 28px',
                     borderRadius: '8px',
                     border: 'none',
@@ -346,32 +347,7 @@ export const Home: React.FC<HomeProps> = ({ setCurrentTab }) => {
                     e.currentTarget.style.background = '#EA580C';
                   }}
                 >
-                  {t.home.heroCtaButton}
-                </button>
-                <button
-                  onClick={() => setCurrentTab('pricing')}
-                  style={{
-                    background: 'transparent',
-                    color: '#1e293b',
-                    fontFamily: 'DM Sans, sans-serif',
-                    fontWeight: 600,
-                    fontSize: '14px',
-                    padding: '4px 0',
-                    border: 'none',
-                    borderBottom: '1px solid #cbd5e1',
-                    cursor: 'pointer',
-                    transition: 'color 0.2s ease, border-color 0.2s ease'
-                  }}
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.color = '#EA580C';
-                    e.currentTarget.style.borderColor = '#EA580C';
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.color = '#1e293b';
-                    e.currentTarget.style.borderColor = '#cbd5e1';
-                  }}
-                >
-                  {t.home.heroSeeDetailedPlans} →
+                  {t.home.heroSeeDetailedPlans}
                 </button>
               </div>
             </div>
@@ -559,7 +535,7 @@ export const Home: React.FC<HomeProps> = ({ setCurrentTab }) => {
                 aria-selected={activeFeature === index}
                 aria-controls={`feature-panel-${feature.id}`}
                 onClick={() => setActiveFeature(index)}
-                className={`relative whitespace-nowrap px-4 sm:px-6 py-3 text-[13px] sm:text-[14px] font-semibold transition-colors ${activeFeature === index ? 'text-[#0f1f4d]' : 'text-[#64748b] hover:text-[#0f1f4d]'}`}
+                className={`relative whitespace-nowrap px-4 sm:px-6 py-3 text-[14px] sm:text-[15px] font-bold tracking-[0.04em] uppercase transition-colors ${activeFeature === index ? 'text-[#0f1f4d]' : 'text-[#64748b] hover:text-[#0f1f4d]'}`}
                 style={{ fontFamily: 'DM Sans, sans-serif' }}
               >
                 {feature.tab}
@@ -725,9 +701,9 @@ export const Home: React.FC<HomeProps> = ({ setCurrentTab }) => {
           <div className="text-center">
             <button
               onClick={() => setCurrentTab('portfolio')}
-              className="px-8 py-4 bg-[#EA580C] hover:bg-[#C2410C] text-white font-bold text-sm rounded-lg transition-all shadow-lg flex items-center gap-2 mx-auto"
+              className="mx-auto flex items-center gap-2 rounded-lg bg-[#EA580C] px-8 py-4 text-sm font-bold tracking-[0.04em] text-white uppercase shadow-lg transition-all hover:bg-[#C2410C]"
             >
-              View Portfolio <ArrowRight className="h-4 w-4" />
+              View Portfolio
             </button>
           </div>
         </div>
@@ -908,7 +884,7 @@ export const Home: React.FC<HomeProps> = ({ setCurrentTab }) => {
             </div>
             <button
               onClick={() => setCurrentTab('contact')}
-              className="px-8 py-4 bg-[#EA580C] hover:bg-[#C2410C] text-white font-bold text-[16px] rounded-lg transition-all shadow-lg w-full md:w-auto"
+              className="w-full rounded-lg bg-[#EA580C] px-8 py-4 text-[15px] font-bold tracking-[0.04em] text-white uppercase shadow-lg transition-all hover:bg-[#C2410C] md:w-auto"
               style={{ fontFamily: 'Plus Jakarta Sans, sans-serif' }}
             >
               {t.home.bannerCta}

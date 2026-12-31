@@ -88,7 +88,7 @@ export const Unsubscribe = () => {
               <button
                 type="submit"
                 disabled={loading || !email}
-                className="w-full bg-[#f97316] hover:bg-[#ea6c0a] text-white font-bold py-3 px-6 rounded-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full rounded-lg bg-[#f97316] px-6 py-3 font-bold tracking-[0.04em] text-white uppercase transition-all hover:bg-[#ea6c0a] disabled:cursor-not-allowed disabled:opacity-50"
                 style={{ fontFamily: 'Plus Jakarta Sans, sans-serif' }}
               >
                 {loading ? 'Processing...' : 'Unsubscribe'}

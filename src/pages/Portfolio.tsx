@@ -184,7 +184,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ setCurrentTab }) => {
             </p>
             <button
               onClick={() => setCurrentTab('contact')}
-              className="px-8 py-4 bg-[#f97316] hover:bg-[#ea6c0a] text-white font-bold text-sm rounded-lg transition-all shadow-lg"
+              className="rounded-lg bg-[#f97316] px-8 py-4 text-sm font-bold tracking-[0.04em] text-white uppercase shadow-lg transition-all hover:bg-[#ea6c0a]"
             >
               {t.portfolio.ctaButton}
             </button>

@@ -114,13 +114,13 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTab, setCurrentTab }) => 
             <div className="hidden lg:flex items-center gap-8">
               <button
                 onClick={() => handleNav('pricing')}
-                className={`text-sm font-medium transition-colors ${currentTab === 'pricing' ? 'text-[#0ea5e9]' : 'text-[#374151] hover:text-[#0ea5e9]'}`}
+                className={`text-[12.5px] font-semibold tracking-[0.05em] uppercase transition-colors ${currentTab === 'pricing' ? 'text-[#0ea5e9]' : 'text-[#374151] hover:text-[#0ea5e9]'}`}
               >
                 {t.nav.pricing}
               </button>
               <button
                 onClick={() => handleNav('portfolio')}
-                className={`text-sm font-medium transition-colors ${currentTab === 'portfolio' ? 'text-[#0ea5e9]' : 'text-[#374151] hover:text-[#0ea5e9]'}`}
+                className={`text-[12.5px] font-semibold tracking-[0.05em] uppercase transition-colors ${currentTab === 'portfolio' ? 'text-[#0ea5e9]' : 'text-[#374151] hover:text-[#0ea5e9]'}`}
               >
                 {t.nav.portfolio}
               </button>
@@ -130,7 +130,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTab, setCurrentTab }) => 
                   onClick={() => setProductsOpen((open) => !open)}
                   aria-expanded={productsOpen}
                   aria-haspopup="true"
-                  className={`inline-flex items-center gap-1 text-sm font-medium transition-colors ${productsOpen ? 'text-[#0ea5e9]' : 'text-[#374151] hover:text-[#0ea5e9]'}`}
+                  className={`inline-flex items-center gap-1 text-[12.5px] font-semibold tracking-[0.05em] uppercase transition-colors ${productsOpen ? 'text-[#0ea5e9]' : 'text-[#374151] hover:text-[#0ea5e9]'}`}
                 >
                   {t.nav.products}
                   <ChevronDown className={`h-4 w-4 transition-transform ${productsOpen ? 'rotate-180' : ''}`} />
@@ -161,7 +161,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTab, setCurrentTab }) => 
               </div>
               <button
                 onClick={() => handleNav('contact')}
-                className={`text-sm font-medium transition-colors ${currentTab === 'contact' ? 'text-[#0ea5e9]' : 'text-[#374151] hover:text-[#0ea5e9]'}`}
+                className={`text-[12.5px] font-semibold tracking-[0.05em] uppercase transition-colors ${currentTab === 'contact' ? 'text-[#0ea5e9]' : 'text-[#374151] hover:text-[#0ea5e9]'}`}
               >
                 {t.nav.contact}
               </button>
@@ -192,13 +192,13 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTab, setCurrentTab }) => 
         <div className="lg:hidden border-t border-[#e2edf7] bg-white px-4 sm:px-6 py-4 flex flex-col gap-2">
           <button
             onClick={() => handleNav('pricing')}
-            className={`text-left text-sm font-medium py-2 transition-colors ${currentTab === 'pricing' ? 'text-[#0ea5e9]' : 'text-[#374151] hover:text-[#0ea5e9]'}`}
+            className={`text-left text-[13px] font-semibold tracking-[0.05em] uppercase py-2 transition-colors ${currentTab === 'pricing' ? 'text-[#0ea5e9]' : 'text-[#374151] hover:text-[#0ea5e9]'}`}
           >
             {t.nav.pricing}
           </button>
           <button
             onClick={() => handleNav('portfolio')}
-            className={`text-left text-sm font-medium py-2 transition-colors ${currentTab === 'portfolio' ? 'text-[#0ea5e9]' : 'text-[#374151] hover:text-[#0ea5e9]'}`}
+            className={`text-left text-[13px] font-semibold tracking-[0.05em] uppercase py-2 transition-colors ${currentTab === 'portfolio' ? 'text-[#0ea5e9]' : 'text-[#374151] hover:text-[#0ea5e9]'}`}
           >
             {t.nav.portfolio}
           </button>
@@ -211,7 +211,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTab, setCurrentTab }) => 
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMenuOpen(false)}
-              className="flex items-center justify-between py-2 text-sm font-medium text-[#374151] transition-colors hover:text-[#0ea5e9]"
+              className="flex items-center justify-between py-2 text-[13px] font-semibold tracking-[0.05em] uppercase text-[#374151] transition-colors hover:text-[#0ea5e9]"
             >
               <span className="inline-flex items-center gap-2">
                 <img src="/dropchat-logo.svg" alt="" aria-hidden="true" className="h-4 w-4" />
@@ -222,7 +222,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTab, setCurrentTab }) => 
           </div>
           <button
             onClick={() => handleNav('contact')}
-            className={`text-left text-sm font-medium py-2 transition-colors ${currentTab === 'contact' ? 'text-[#0ea5e9]' : 'text-[#374151] hover:text-[#0ea5e9]'}`}
+            className={`text-left text-[13px] font-semibold tracking-[0.05em] uppercase py-2 transition-colors ${currentTab === 'contact' ? 'text-[#0ea5e9]' : 'text-[#374151] hover:text-[#0ea5e9]'}`}
           >
             {t.nav.contact}
           </button>

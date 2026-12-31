@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ChevronDown, ChevronUp, Lock, ArrowRight, Check } from 'lucide-react';
+import { ChevronDown, ChevronUp, Lock, Check } from 'lucide-react';
 import { useLanguage } from '../i18n';
 
 export const Pricing: React.FC = () => {
@@ -100,7 +100,7 @@ export const Pricing: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setSelectedPlan('Starter Website — $19.99/mo')}
-                  className="block w-full py-4 bg-[#0ea5e9] hover:bg-[#0284c7] text-white font-bold text-[17px] rounded-[14px] transition-all text-center cursor-pointer"
+                  className="block w-full py-4 bg-[#0ea5e9] hover:bg-[#0284c7] text-white font-bold text-[15px] tracking-[0.04em] uppercase rounded-[14px] transition-all text-center cursor-pointer"
                   style={{ fontFamily: 'Plus Jakarta Sans, sans-serif' }}
                   onMouseEnter={(e) => {
                     e.currentTarget.style.transform = 'translateY(-2px)';
@@ -111,7 +111,7 @@ export const Pricing: React.FC = () => {
                     e.currentTarget.style.boxShadow = 'none';
                   }}
                 >
-                  {t.pricing.starterCta} <ArrowRight className="inline h-4 w-4 ml-1" />
+                  {t.pricing.starterCta}
                 </button>
 
                 <div className="text-center text-[#94a3b8] text-[13px] mt-3" style={{ fontFamily: 'DM Sans, sans-serif' }}>
@@ -170,7 +170,7 @@ export const Pricing: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setSelectedPlan('Business & App Pro — $29.99/mo')}
-                className="block w-full py-4 bg-[#EA580C] hover:bg-[#c2410c] text-white font-bold text-[17px] rounded-[14px] transition-all mt-6 text-center cursor-pointer"
+                className="block w-full py-4 bg-[#EA580C] hover:bg-[#c2410c] text-white font-bold text-[15px] tracking-[0.04em] uppercase rounded-[14px] transition-all mt-6 text-center cursor-pointer"
                 style={{ fontFamily: 'Plus Jakarta Sans, sans-serif' }}
                 onMouseEnter={(e) => {
                   e.currentTarget.style.transform = 'translateY(-2px)';
@@ -181,7 +181,7 @@ export const Pricing: React.FC = () => {
                   e.currentTarget.style.boxShadow = 'none';
                 }}
               >
-                {t.pricing.claimButton} <ArrowRight className="inline h-4 w-4 ml-1" />
+                {t.pricing.claimButton}
               </button>
 
               <div className="flex items-center justify-center gap-2 text-[#94a3b8] text-[13px] mt-3" style={{ fontFamily: 'DM Sans, sans-serif' }}>
@@ -210,7 +210,7 @@ export const Pricing: React.FC = () => {
             <button
               type="button"
               onClick={() => setCalcPlan('starter')}
-              className={`px-4 py-2 rounded-full text-sm font-bold transition-all ${calcPlan === 'starter' ? 'bg-[#0f1f4d] text-white' : 'bg-[#f1f5f9] text-[#64748b] hover:bg-[#e2edf7]'}`}
+              className={`px-4 py-2 rounded-full text-[12.5px] font-bold tracking-[0.04em] uppercase transition-all ${calcPlan === 'starter' ? 'bg-[#0f1f4d] text-white' : 'bg-[#f1f5f9] text-[#64748b] hover:bg-[#e2edf7]'}`}
               style={{ fontFamily: 'DM Sans, sans-serif' }}
             >
               {t.pricing.planToggleStarter}
@@ -218,7 +218,7 @@ export const Pricing: React.FC = () => {
             <button
               type="button"
               onClick={() => setCalcPlan('business')}
-              className={`px-4 py-2 rounded-full text-sm font-bold transition-all ${calcPlan === 'business' ? 'bg-[#EA580C] text-white' : 'bg-[#f1f5f9] text-[#64748b] hover:bg-[#e2edf7]'}`}
+              className={`px-4 py-2 rounded-full text-[12.5px] font-bold tracking-[0.04em] uppercase transition-all ${calcPlan === 'business' ? 'bg-[#EA580C] text-white' : 'bg-[#f1f5f9] text-[#64748b] hover:bg-[#e2edf7]'}`}
               style={{ fontFamily: 'DM Sans, sans-serif' }}
             >
               {t.pricing.planToggleBusiness}
@@ -338,18 +338,18 @@ export const Pricing: React.FC = () => {
             <button
               type="button"
               onClick={() => setSelectedPlan('Starter Website — $19.99/mo')}
-              className="bg-[#0ea5e9] hover:bg-[#0284c7] text-white font-bold text-[18px] px-8 py-4 rounded-xl transition-all"
+              className="bg-[#0ea5e9] hover:bg-[#0284c7] text-white font-bold text-[15px] tracking-[0.04em] uppercase px-8 py-4 rounded-xl transition-all"
               style={{ fontFamily: 'Plus Jakarta Sans, sans-serif' }}
             >
-              {t.pricing.bottomCtaStarter} <ArrowRight className="inline h-5 w-5 ml-2" />
+              {t.pricing.bottomCtaStarter}
             </button>
             <button
               type="button"
               onClick={() => setSelectedPlan('Business & App Pro — $29.99/mo')}
-              className="bg-[#EA580C] hover:bg-[#c2410c] text-white font-bold text-[18px] px-8 py-4 rounded-xl transition-all"
+              className="bg-[#EA580C] hover:bg-[#c2410c] text-white font-bold text-[15px] tracking-[0.04em] uppercase px-8 py-4 rounded-xl transition-all"
               style={{ fontFamily: 'Plus Jakarta Sans, sans-serif' }}
             >
-              {t.pricing.bottomCtaPro} <ArrowRight className="inline h-5 w-5 ml-2" />
+              {t.pricing.bottomCtaPro}
             </button>
           </div>
           <p className="text-[#94a3b8] text-[14px] mt-5" style={{ fontFamily: 'DM Sans, sans-serif' }}>
@@ -380,11 +380,11 @@ export const Pricing: React.FC = () => {
             </p>
             <a
               href="#contact"
-              className="block w-full py-4 bg-[#EA580C] hover:bg-[#c2410c] text-white font-bold text-[17px] rounded-[14px] transition-all text-center"
+              className="block w-full py-4 bg-[#EA580C] hover:bg-[#c2410c] text-white font-bold text-[15px] tracking-[0.04em] uppercase rounded-[14px] transition-all text-center"
               style={{ fontFamily: 'Plus Jakarta Sans, sans-serif' }}
               onClick={() => setSelectedPlan(null)}
             >
-              Continue to Get a Quote <ArrowRight className="inline h-4 w-4 ml-1" />
+              Continue to Get a Quote
             </a>
             <button
               type="button"
